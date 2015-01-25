@@ -8,7 +8,7 @@ This D3 force implementation uses [semantic versioning](http://semver.org). You 
     // check version
     example.version();
 
-Please refer to the [[API Documentation|API-Documentation]] for more informations.
+Please refer to the [[API Reference|API-Reference]] for more informations.
 
 ## Credits
 
