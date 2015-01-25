@@ -24,7 +24,8 @@ A you can see, you have to initialize a variable with the d3 force function befo
  
 In the example above the graph is directly started with the start method. You can use method chaining to configure the chart and interact with it:
 
-    var example = net_gobrechts_d3_force('domContainerToAppendTheGraph', {"width":"700","height":"500"})
+    var example = net_gobrechts_d3_force('domContainerToAppendTheGraph', 
+                                         {"width":"700","height":"500"})
       .onNodeClickFunction(function(data,event){
         console.log(data,event,this);
         })
