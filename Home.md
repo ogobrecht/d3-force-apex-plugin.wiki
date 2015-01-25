@@ -1,5 +1,3 @@
-# Home
-
 This D3 force implementation uses [semantic versioning](http://semver.org). You can find the current version by using the API:
 
     // initialize and run a graph
