@@ -68,7 +68,9 @@ Can be "color20", "color20b", "color20c", "color10" or "direct".  The first four
 
 ## labelsCircular()
 
-Boolean. If true, then the labels are rendered along a path around the nodes. You can also set only some labels to be circular by passing an boolean attribute named LABELCIRCULAR to a node. As an example you can see this in the online demo on the node named KING.
+Boolean. If true, then the labels are rendered along a path around the nodes. You can overwrite this attribute on node level by setting a attribute called LABELCIRCULAR on the node to true or false. As an example you can see this in the online demo on the node named KING.
+
+Attention: If you set the LABELCIRCULAR attribute a specific or all nodes, then the global configuration parameter labelsCircular has no effect on these nodes and is also not changeable in the customize wizard.
 
 ## dragMode()
 
