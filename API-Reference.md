@@ -1,3 +1,50 @@
+## Method Overview
+
+* [start](#start)
+* [showBorder](#showborder)
+* [showSelfLinks](#showselflinks)
+* [showLinkDirection](#showlinkdirection)
+* [showTooltips](#showtooltips)
+* [tooltipPosition](#tooltipposition)
+* [colorScheme](#colorscheme)
+* [labelsCircular](#labelscircular)
+* [dragMode](#dragmode)
+* [pinMode](#pinmode)
+* [nodeEventToStopPinMode](#nodeeventtostoppinmode)
+* [onNodeContextmenuPreventDefault](#onnodecontextmenupreventdefault)
+* [nodeEventToOpenLink](#nodeeventtoopenlink)
+* [nodeLinkTarget](#nodelinktarget)
+* [autoRefresh](#autorefresh)
+* [refreshInterval](#refreshinterval)
+* [useDomParentWidth](#usedomparentwidth)
+* [width](#width)
+* [height](#height)
+* [minNodeRadius](#minnoderadius)
+* [maxNodeRadius](#maxnoderadius)
+* [labelDistance](#labeldistance)
+* [selfLinkDistance](#selflinkdistance)
+* [linkDistance](#linkdistance)
+* [charge](#charge)
+* [gravity](#gravity)
+* [chargeDistance](#chargedistance)
+* [linkStrength](#linkstrength)
+* [friction](#friction)
+* [theta](#theta)
+* [positions](#positions)
+* [onNodeMouseenterFunction](#onnodemouseenterfunction)
+* [onNodeMouseleaveFunction](#onnodemouseleavefunction)
+* [onNodeClickFunction](#onnodeclickfunction)
+* [onNodeDblclickFunction](#onnodedblclickfunction)
+* [onNodeContextmenuFunction](#onnodecontextmenufunction)
+* [sampleData](#sampledata)
+* [customize](#customize)
+* [debug](#debug)
+* [inspect](#inspect)
+* [version](#version)
+
+
+## Introduction
+
 Here a simple HTML example to show which files have to be loaded to get a network graph running with the shipped sample data:
 
     <!DOCTYPE html>
