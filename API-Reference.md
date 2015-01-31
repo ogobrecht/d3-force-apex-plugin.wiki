@@ -1,3 +1,46 @@
+## Introduction
+
+Here a simple HTML example to show which files have to be loaded to get a network graph running with the shipped sample data:
+
+    <!DOCTYPE html>
+    <html>
+
+    <head>
+      <meta charset="utf-8">
+      <title>D3 Force APEX Plugin</title>
+      <script src="./lib/x2js/xml2json-modified-1.1.5.min.js"></script>
+      <script src="./lib/d3/d3-3.5.3.min.js"></script>
+      <link href="./css/d3-force-1.0.0.css" rel="stylesheet" type="text/css">
+      <script src="./js/d3-force-1.0.0.min.js"></script>
+    </head>
+
+    <body
+      onload="example = net_gobrechts_d3_force().debug(true).start();">
+    </body>
+
+    </html>
+
+A you can see, you have to initialize a variable with the d3 force function before you can interact with the graph:
+
+    var example = net_gobrechts_d3_force.start();
+ 
+In the example above the graph is directly started with the start method. You can use method chaining to configure the chart and interact with it:
+
+    var example = net_gobrechts_d3_force('domContainerToAppendTheGraph', 
+                                         {"width":"700","height":"500"})
+      .onNodeClickFunction(function(data,event){
+        console.log(data,event,this);
+        })
+      .debug(true)
+      .start();
+
+In the example above also you see two parameters to initialize the graph - both are optional. The first one is the DOM container where the graph should be appended. If this container is not existing in the DOM, then the container is created under the body element. The second parameter is a configuration object. You can use the customize wizard to get your configuration object. This wizard has a predefined set of values, e.g. you can choose values between 300 and 1200 for the width. If this does not meet your requirements, you can of course change these values in your configuration object. If you do so and use the customize wizard later on, your additional values are appended to the select lists of the wizard.
+
+There are two ways to start the wizard. If the graph is in debug mode there is a link "Customize Me" rendered in the graph. The other way is to directly start the wizard by setting the customize option to true:
+
+    example.customize(true).start();
+
+
 ## Method Overview
 
 * [start](#start)
@@ -42,48 +85,6 @@
 * [inspect](#inspect)
 * [version](#version)
 
-
-## Introduction
-
-Here a simple HTML example to show which files have to be loaded to get a network graph running with the shipped sample data:
-
-    <!DOCTYPE html>
-    <html>
-
-    <head>
-      <meta charset="utf-8">
-      <title>D3 Force APEX Plugin</title>
-      <script src="./lib/x2js/xml2json-modified-1.1.5.min.js"></script>
-      <script src="./lib/d3/d3-3.5.3.min.js"></script>
-      <link href="./css/d3-force-1.0.0.css" rel="stylesheet" type="text/css">
-      <script src="./js/d3-force-1.0.0.min.js"></script>
-    </head>
-
-    <body
-      onload="example = net_gobrechts_d3_force().debug(true).start();">
-    </body>
-
-    </html>
-
-A you can see, you have to initialize a variable with the d3 force function before you can interact with the graph:
-
-    var example = net_gobrechts_d3_force.start();
- 
-In the example above the graph is directly started with the start method. You can use method chaining to configure the chart and interact with it:
-
-    var example = net_gobrechts_d3_force('domContainerToAppendTheGraph', 
-                                         {"width":"700","height":"500"})
-      .onNodeClickFunction(function(data,event){
-        console.log(data,event,this);
-        })
-      .debug(true)
-      .start();
-
-In the example above also you see two parameters to initialize the graph - both are optional. The first one is the DOM container where the graph should be appended. If this container is not existing in the DOM, then the container is created under the body element. The second parameter is a configuration object. You can use the customize wizard to get your configuration object. This wizard has a predefined set of values, e.g. you can choose values between 300 and 1200 for the width. If this does not meet your requirements, you can of course change these values in your configuration object. If you do so and use the customize wizard later on, your additional values are appended to the select lists of the wizard.
-
-There are two ways to start the wizard. If the graph is in debug mode there is a link "Customize Me" rendered in the graph. The other way is to directly start the wizard by setting the customize option to true:
-
-    example.customize(true).start();
 
 ## start()
 
