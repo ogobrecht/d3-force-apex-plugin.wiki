@@ -142,7 +142,11 @@ String. Can be "none", "click", "dblclick" or "contextmenu". Works only for node
 
 ## nodeLinkTarget()
 
-String. If defined, this text is used as the link target, when a node has a LINK attribute.
+String. This text is used as the link target, when a node has a LINK attribute. 
+
+There are two special keywords: "none" and "nodeID". If you use "none", the link is opened in the same window/tab where your graph is currently shown. If you use "nodeID", the ID of the currently clicked node is used as the target attribute, this means - you get one window/tab for each node in your graph - when you click a second time on the same node, the window/tab is reused. 
+
+Anything else is not interpreted - your given text is simply used as the target attribute of the link. This is also the case for the third option in the customize wizard called "_blank". If you use this, then each click on a node opens in a new window/tab. You are not restricted to use only the predefined select options. It is up to you to overwrite the value in your configuration object. As an example: If you want to have always the same window/tab for each click on a node, then simply provide a text here, that is fit your needs e.g. "myOwnWindowName".
 
 ## autoRefresh()
 
