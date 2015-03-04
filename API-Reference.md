@@ -220,21 +220,71 @@ Numeric. Gets or sets the current positions of all nodes. This lets you save and
 
 Function. Gets or sets the function for the mouseenter event.
 
+As the first two parameters you get the event and the node, which was clicked. Here a simple example:
+
+```
+function(event, node){
+  console.log("this:"); console.log(this);
+  console.log("event:"); console.log(event);
+  console.log("node:"); console.log(node);
+}
+``` 
+
 ## onNodeMouseleaveFunction()
 
-Function. Gets or sets the function for the mouseleave event.
+Function. Gets or sets the function for the mouseleave event. 
+
+As the first two parameters you get the event and the node, which was clicked. Here a simple example:
+
+```
+function(event, node){
+  console.log("this:"); console.log(this);
+  console.log("event:"); console.log(event);
+  console.log("node:"); console.log(node);
+}
+``` 
 
 ## onNodeClickFunction()
 
 Function. Gets or sets the function for the click event.
 
+As the first two parameters you get the event and the node, which was clicked. Here a simple example:
+
+```
+function(event, node){
+  console.log("this:"); console.log(this);
+  console.log("event:"); console.log(event);
+  console.log("node:"); console.log(node);
+}
+``` 
+
 ## onNodeDblclickFunction()
 
 Function. Gets or sets the function for the dblclick event.
 
+As the first two parameters you get the event and the node, which was clicked. Here a simple example:
+
+```
+function(event, node){
+  console.log("this:"); console.log(this);
+  console.log("event:"); console.log(event);
+  console.log("node:"); console.log(node);
+}
+``` 
+
 ## onNodeContextmenuFunction()
 
 Function. Gets or sets the function for the contextmenu event.
+
+As the first two parameters you get the event and the node, which was clicked. Here a simple example:
+
+```
+function(event, node){
+  console.log("this:"); console.log(this);
+  console.log("event:"); console.log(event);
+  console.log("node:"); console.log(node);
+}
+``` 
 
 ## sampleData()
 Gets or sets the sample data. This makes only sense before the first start, because only on the first start without data available the sample data is used. After the first start you can provide new data with the start method. Example:
