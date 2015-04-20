@@ -292,13 +292,16 @@ Function. Gets or sets the function for the mouseenter event.
 
 In the first two parameters you get the event and the d3 node data, inside your function you have access to the DOM node with the this keyword.
 
-    function(event, data){
-      console.log("Node mouse enter - event:", event);
-      console.log("Node mouse enter - data:", data);
-      console.log("Node mouse enter - this:", this);
-    }
+    example.onNodeMouseenterFunction(
+        function(event, data){
+          console.log("Node mouse enter - event:", event);
+          console.log("Node mouse enter - data:", data);
+          console.log("Node mouse enter - this:", this);
+        }
+    );
+     
 
-You can also create an APEX dynamic action on the component event "Node Mouse Enter [D3 - Force Layout]" on your graph region. If you do so, you can access the event and data by executing JavaScript code in this way:
+If used as APEX plugin you can also create an APEX dynamic action on the component event "Node Mouse Enter [D3 - Force Layout]" on your graph region. If you do so, you can access the event and data by executing JavaScript code in this way:
 
     console.log("Node mouse enter - event:", this.browserEvent);
     console.log("Node mouse enter - data:", this.data);
@@ -312,13 +315,15 @@ Function. Gets or sets the function for the mouseleave event.
 
 In the first two parameters you get the event and the d3 node data, inside your function you have access to the DOM node with the this keyword.
 
-    function(event, data){
-      console.log("Node mouse leave - event:", event);
-      console.log("Node mouse leave - data:", data);
-      console.log("Node mouse leave - this:", this);
-    }
+    example.onNodeMouseleaveFunction(
+        function(event, data){
+          console.log("Node mouse leave - event:", event);
+          console.log("Node mouse leave - data:", data);
+          console.log("Node mouse leave - this:", this);
+        }
+    );
 
-You can also create an APEX dynamic action on the component event "Node Mouse Leave [D3 - Force Layout]" on your graph region. If you do so, you can access the event and data by executing JavaScript code in this way:
+If used as APEX plugin you can also create an APEX dynamic action on the component event "Node Mouse Leave [D3 - Force Layout]" on your graph region. If you do so, you can access the event and data by executing JavaScript code in this way:
 
     console.log("Node mouse leave - event:", this.browserEvent);
     console.log("Node mouse leave - data:", this.data);
@@ -332,13 +337,15 @@ Function. Gets or sets the function for the click event.
 
 In the first two parameters you get the event and the d3 node data, inside your function you have access to the DOM node with the this keyword.
 
-    function(event, data){
-      console.log("Node click - event:", event);
-      console.log("Node click - data:", data);
-      console.log("Node click - this:", this);
-    }
+    example.onNodeClickFunction(
+        function(event, data){
+          console.log("Node click - event:", event);
+          console.log("Node click - data:", data);
+          console.log("Node click - this:", this);
+        }
+    )
 
-You can also create an APEX dynamic action on the component event "Node Click [D3 - Force Layout]" on your graph region. If you do so, you can access the event and data by executing JavaScript code in this way:
+If used as APEX plugin you can also create an APEX dynamic action on the component event "Node Click [D3 - Force Layout]" on your graph region. If you do so, you can access the event and data by executing JavaScript code in this way:
 
     console.log("Node click - event:", this.browserEvent);
     console.log("Node click - data:", this.data);
@@ -352,13 +359,15 @@ Function. Gets or sets the function for the dblclick event.
 
 In the first two parameters you get the event and the d3 node data, inside your function you have access to the DOM node with the this keyword.
 
-    function(event, data){
-      console.log("Node double click - event:", event);
-      console.log("Node double click - data:", data);
-      console.log("Node double click - this:", this);
-    }
+    example.onNodeDblclickFunction(
+        function(event, data){
+          console.log("Node double click - event:", event);
+          console.log("Node double click - data:", data);
+          console.log("Node double click - this:", this);
+        }
+    );
 
-You can also create an APEX dynamic action on the component event "Node Double Click [D3 - Force Layout]" on your graph region. If you do so, you can access the event and data by executing JavaScript code in this way:
+If used as APEX plugin you can also create an APEX dynamic action on the component event "Node Double Click [D3 - Force Layout]" on your graph region. If you do so, you can access the event and data by executing JavaScript code in this way:
 
     console.log("Node double click - event:", this.browserEvent);
     console.log("Node double click - data:", this.data);
@@ -372,13 +381,15 @@ Function. Gets or sets the function for the contextmenu event.
 
 In the first two parameters you get the event and the d3 node data, inside your function you have access to the DOM node with the this keyword.
 
-    function(event, data){
-      console.log("Node contextmenu - event:", event);
-      console.log("Node contextmenu - data:", data);
-      console.log("Node contextmenu - this:", this);
-    }
+    example.onNodeContextmenuFunction(
+        function(event, data){
+          console.log("Node contextmenu - event:", event);
+          console.log("Node contextmenu - data:", data);
+          console.log("Node contextmenu - this:", this);
+        }
+    );
 
-You can also create an APEX dynamic action on the component event "Node Contextmenu [D3 - Force Layout]" on your graph region. If you do so, you can access the event and data by executing JavaScript code in this way:
+If used as APEX plugin you can also create an APEX dynamic action on the component event "Node Contextmenu [D3 - Force Layout]" on your graph region. If you do so, you can access the event and data by executing JavaScript code in this way:
 
     console.log("Node contextmenu - event:", this.browserEvent);
     console.log("Node contextmenu - data:", this.data);
@@ -392,13 +403,15 @@ Function. Gets or sets the function for the lassostart event.
 
 In the first two parameters you get the event and the d3 lasso data, inside your function you have access to the DOM node with the this keyword. In case of the lasso this is refering the svg container element, because the lasso itself is not interesting.
 
-    function(event, data){
-      console.log("Lasso start - event:", event);
-      console.log("Lasso start - data:", data);
-      console.log("Lasso start - this:", this);
-    }
+    example.onLassoStartFunction(
+        function(event, data){
+          console.log("Lasso start - event:", event);
+          console.log("Lasso start - data:", data);
+          console.log("Lasso start - this:", this);
+        }
+    );
 
-You can also create an APEX dynamic action on the component event "Lasso Start [D3 - Force Layout]" on your graph region. If you do so, you can access the event and data by executing JavaScript code in this way:
+If used as APEX plugin you can also create an APEX dynamic action on the component event "Lasso Start [D3 - Force Layout]" on your graph region. If you do so, you can access the event and data by executing JavaScript code in this way:
 
     console.log("Lasso start - event:", this.browserEvent);
     console.log("Lasso start - data:", this.data);
@@ -412,13 +425,15 @@ Function. Gets or sets the function for the lassoend event.
 
 In the first two parameters you get the event and the d3 lasso data, inside your function you have access to the DOM node with the this keyword. In case of the lasso this is refering the svg container element, because the lasso itself is not interesting.
 
-    function(event, data){
-      console.log("Lasso end - event:", event);
-      console.log("Lasso end - data:", data);
-      console.log("Lasso end - this:", this);
-    }
+    example.onLassoEndFunction(
+        function(event, data){
+          console.log("Lasso end - event:", event);
+          console.log("Lasso end - data:", data);
+          console.log("Lasso end - this:", this);
+        }
+    );
 
-You can also create an APEX dynamic action on the component event "Lasso End [D3 - Force Layout]" on your graph region. If you do so, you can access the event and data by executing JavaScript code in this way:
+If used as APEX plugin you can also create an APEX dynamic action on the component event "Lasso End [D3 - Force Layout]" on your graph region. If you do so, you can access the event and data by executing JavaScript code in this way:
 
     console.log("Lasso end - event:", this.browserEvent);
     console.log("Lasso end - data:", this.data);
