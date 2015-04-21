@@ -54,9 +54,9 @@ There are two ways to start the wizard. If the graph is in debug mode there is a
 - INFOSTRING: optional, string, this string is shown as a tooltip - see also [showTooltips](#showtooltips) and [tooltipPosition](#tooltipposition)       
 - LINK: optional, string, URL to open on configurable event - see also [nodeEventToOpenLink](#nodeeventtoopenlink)
 - IMAGE: optional, string, URL to a background image for a node instead of a fill color
-- fixed: optional, boolean, fixed, x and y are native D3 attributes they must be lowercase 
+- fixed: optional, boolean, fixed, x and y are native D3 attributes (they must be lowercase) 
 - x: optional, number, x position of fixed (pinned) node
-- y: optional, number, x position of fixed (pinned) node
+- y: optional, number, y position of fixed (pinned) node
 
 ## Link Attributes (case sensitive)
 
