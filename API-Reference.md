@@ -41,8 +41,119 @@ In the example above you see two parameters to initialize the graph - both are o
 
 There are two ways to start the wizard. If the graph is in debug mode there is a link "Customize Me" rendered in the graph. The other way is to directly start the wizard by setting the customize option to true:
 
-    example.customize(true).start();
+    example.customize(true).start(dataObjectOrString);
+    
+    
+## Node Attributes (case sensitive)
 
+- ID: mandatory, string, alphanumeric node identifier
+- SIZEVALUE: mandatory, number, numeric base for radius calculation
+- COLORVALUE: mandatory, string, HTML color code or any alphanumeric string - see also [colorScheme](#colorscheme)
+- LABEL: optional, string, label for the node
+- LABELCIRCULAR: optional, boolean, overwrites the global option [labelsCircular](#labelscircular)
+- INFOSTRING: optional, string, this string is shown as a tooltip - see also [showTooltips](#showtooltips) and [tooltipPosition](#tooltipposition)       
+- LINK: optional, string, URL to open on configurable event - see also [nodeEventToOpenLink](#nodeeventtoopenlink)
+- IMAGE: optional, string, URL to a background image for a node instead of a fill color
+- fixed: optional, boolean, fixed, x and y are native D3 attributes they must be lowercase 
+- x: optional, number, x position of fixed (pinned) node
+- y: optional, number, x position of fixed (pinned) node
+
+## Link Attributes (case sensitive)
+
+- FROMID, mandatory, string, id of node, where a link starts (links are able to showing directions, see also [showLinkDirection](#showlinkdirection))
+- TOID, mandatory, string, id of node, where a link ends
+- STYLE, optional, string, 'solid' (default) or 'dashed'
+
+### Included Sample Data
+
+The following data (XML notation) is included in the source code. You can deliver your data in three formats: XML string, JSON string or JavaScript object (JSON).
+
+#### XML Notation Example
+
+    <data>
+        <nodes ID="7839" LABEL="KING is THE KING, you know?" COLORVALUE="10" SIZEVALUE="5000" 
+            LABELCIRCULAR="true" LINK="http://apex.oracle.com/" 
+            INFOSTRING="This visualization is based on the well known emp table." />
+        <nodes ID="7698" LABEL="BLAKE" COLORVALUE="30" SIZEVALUE="2850" />
+        <nodes ID="7782" LABEL="CLARK" COLORVALUE="10" SIZEVALUE="2450" />
+        <nodes ID="7566" LABEL="JONES" COLORVALUE="20" SIZEVALUE="2975" />
+        <nodes ID="7788" LABEL="SCOTT" COLORVALUE="20" SIZEVALUE="3000" />
+        <nodes ID="7902" LABEL="FORD" COLORVALUE="20" SIZEVALUE="3000" />
+        <nodes ID="7369" LABEL="SMITH" COLORVALUE="20" SIZEVALUE="800" />
+        <nodes ID="7499" LABEL="ALLEN" COLORVALUE="30" SIZEVALUE="1600" />
+        <nodes ID="7521" LABEL="WARD" COLORVALUE="30" SIZEVALUE="1250" />
+        <nodes ID="7654" LABEL="MARTIN" COLORVALUE="30" SIZEVALUE="1250" />
+        <nodes ID="7844" LABEL="TURNER" COLORVALUE="30" SIZEVALUE="1500" />
+        <nodes ID="7876" LABEL="ADAMS" COLORVALUE="20" SIZEVALUE="1100" />
+        <nodes ID="7900" LABEL="JAMES" COLORVALUE="30" SIZEVALUE="950" />
+        <nodes ID="7934" LABEL="MILLER" COLORVALUE="10" SIZEVALUE="1300" />
+        <nodes ID="8888" LABEL="Who am I?" COLORVALUE="green" SIZEVALUE="2000" 
+            LINK="https://github.com/ogobrecht/d3-force-apex-plugin/wiki/API-Reference#nodelinktarget" 
+            INFOSTRING="This is a good question. Think about it." />
+        <nodes ID="9999" LABEL="Where I am?" COLORVALUE="#f00" SIZEVALUE="1000" 
+            LINK="https://github.com/ogobrecht/d3-force-apex-plugin/wiki/API-Reference#nodelinktarget" 
+            INFOSTRING="This is a good question. What do you think?" />
+        <links FROMID="7839" TOID="7839" STYLE="dashed" />
+        <links FROMID="7698" TOID="7839" STYLE="solid" />
+        <links FROMID="7782" TOID="7839" STYLE="solid" />
+        <links FROMID="7566" TOID="7839" STYLE="solid" />
+        <links FROMID="7788" TOID="7566" STYLE="solid" />
+        <links FROMID="7902" TOID="7566" STYLE="solid" />
+        <links FROMID="7369" TOID="7902" STYLE="solid" />
+        <links FROMID="7499" TOID="7698" STYLE="solid" />
+        <links FROMID="7521" TOID="7698" STYLE="solid" />
+        <links FROMID="7654" TOID="7698" STYLE="solid" />
+        <links FROMID="7844" TOID="7698" STYLE="solid" />
+        <links FROMID="7876" TOID="7788" STYLE="solid" />
+        <links FROMID="7900" TOID="7698" STYLE="solid" />
+        <links FROMID="7934" TOID="7782" STYLE="solid" />
+    </data>
+
+#### JSON Notation Example
+
+    {"data":
+        {"nodes":[
+            {"ID":"7839","LABEL":"KING is THE KING, you know?","COLORVALUE":"10","SIZEVALUE":"5000",
+                "LABELCIRCULAR":true,"LINK":"http://apex.oracle.com/",
+                "INFOSTRING":"This visualization is based on the well known emp table."},
+            {"ID":"7698","LABEL":"BLAKE","COLORVALUE":"30","SIZEVALUE":2850},
+            {"ID":"7782","LABEL":"CLARK","COLORVALUE":"10","SIZEVALUE":2450},
+            {"ID":"7566","LABEL":"JONES","COLORVALUE":"20","SIZEVALUE":2975},
+            {"ID":"7788","LABEL":"SCOTT","COLORVALUE":"20","SIZEVALUE":3000},
+            {"ID":"7902","LABEL":"FORD","COLORVALUE":"20","SIZEVALUE":3000},
+            {"ID":"7369","LABEL":"SMITH","COLORVALUE":"20","SIZEVALUE":800},
+            {"ID":"7499","LABEL":"ALLEN","COLORVALUE":"30","SIZEVALUE":1600},
+            {"ID":"7521","LABEL":"WARD","COLORVALUE":"30","SIZEVALUE":1250},
+            {"ID":"7654","LABEL":"MARTIN","COLORVALUE":"30","SIZEVALUE":1250},
+            {"ID":"7844","LABEL":"TURNER","COLORVALUE":"30","SIZEVALUE":1500},
+            {"ID":"7876","LABEL":"ADAMS","COLORVALUE":"20","SIZEVALUE":1100},
+            {"ID":"7900","LABEL":"JAMES","COLORVALUE":"30","SIZEVALUE":950},
+            {"ID":"7934","LABEL":"MILLER","COLORVALUE":"10","SIZEVALUE":1300},
+            {"ID":"8888","LABEL":"Who am I?","COLORVALUE":"green","SIZEVALUE":2000,
+                "LINK":"https://github.com/ogobrecht/d3-force-apex-plugin/wiki/API-Reference#nodelinktarget",
+                "INFOSTRING":"This is a good question. Think about it."},
+            {"ID":"9999","LABEL":"Where I am?","COLORVALUE":"#f00","SIZEVALUE":1000,
+                "LINK":"https://github.com/ogobrecht/d3-force-apex-plugin/wiki/API-Reference#nodelinktarget",
+                "INFOSTRING":"This is a good question. What do you think?"}
+            ],
+        "links":[
+            {"FROMID":"7839","TOID":"7839","STYLE":"dashed"},
+            {"FROMID":"7698","TOID":"7839","STYLE":"solid"},
+            {"FROMID":"7782","TOID":"7839","STYLE":"solid"},
+            {"FROMID":"7566","TOID":"7839","STYLE":"solid"},
+            {"FROMID":"7788","TOID":"7566","STYLE":"solid"},
+            {"FROMID":"7902","TOID":"7566","STYLE":"solid"},
+            {"FROMID":"7369","TOID":"7902","STYLE":"solid"},
+            {"FROMID":"7499","TOID":"7698","STYLE":"solid"},
+            {"FROMID":"7521","TOID":"7698","STYLE":"solid"},
+            {"FROMID":"7654","TOID":"7698","STYLE":"solid"},
+            {"FROMID":"7844","TOID":"7698","STYLE":"solid"},
+            {"FROMID":"7876","TOID":"7788","STYLE":"solid"},
+            {"FROMID":"7900","TOID":"7698","STYLE":"solid"},
+            {"FROMID":"7934","TOID":"7782","STYLE":"solid"}
+            ]
+        }
+    }
 
 ## Method Overview
 
@@ -98,12 +209,12 @@ There are two ways to start the wizard. If the graph is in debug mode there is a
 * [version](#version)
 
 
-## start()
+## start(dataObjectOrString)
 
-This method starts the graph and terminates the method chain. You can configure your graph with all the available methods, but without the start method your changes will NOT take effect. You can pass new data to the start method. Data can be a XML string, JSON string  or JavaScript object (JSON). If you use the APEX plugin, then the start method internally does the AJAX call to your Oracle database, but you can prevent this behavior by passing a data to this method. This also means, that you can use data from a textarea or a report for the APEX plugin, to overwrite the existing data and you do not need to configure any query to run this plugin. If you do so and you do not pass data to the start method on the very first call, then the plugin provides sample data - it is the same data with the [APEX online demo] (https://apex.oracle.com/pls/apex/f?p=18290) of this plugin, there is no query configured and you get therefor the sampledata :-)
+This method starts the graph. You can configure your graph with all the available methods, but without the start method your changes will NOT take effect. You can pass new data to the start method. Data can be a XML string, JSON string or JavaScript object (JSON). If you use the APEX plugin, then the start method internally does the AJAX call to your Oracle database, but you can prevent this behavior by passing a data to this method. This also means, that you can use data from a textarea or a report for the APEX plugin, to overwrite the existing data and you do not need to configure any query to run this plugin. If you do so and you do not pass data to the start method on the very first call, then the plugin provides sample data - it is the same data with the [APEX online demo] (https://apex.oracle.com/pls/apex/f?p=18290) of this plugin, there is no query configured and you get therefor the sampledata :-)
 
 
-## render()
+## render(dataObjectOrString)
 
 The render method does the same as the start method - the only difference is, that the render method does not try to load data, if you use the APEX plugin. You can use this method after changing options which need a render cycle to take the changes into effect:  
     
