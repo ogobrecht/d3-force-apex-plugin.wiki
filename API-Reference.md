@@ -1,3 +1,12 @@
+* [Introduction](#introduction)
+* [Node Attributes](node-attributes)
+* [Link Attributes](limk-attributes)
+* [Included Sample Data](included-sample-data)
+    * [XML Notation Example](xml-notation-example)
+    * [JSON Notation Example](json-notation-example)
+* [API Method Overview](api-method-overview)
+
+
 ## Introduction
 
 Here a simple HTML example to show which files have to be loaded to get a network graph running with the shipped sample data:
@@ -44,7 +53,9 @@ There are two ways to start the wizard. If the graph is in debug mode there is a
     example.customize(true).start(dataObjectOrString);
     
     
-## Node Attributes (case sensitive)
+## Node Attributes
+
+Node attributes are case sensitive:
 
 - ID: mandatory, string, alphanumeric node identifier
 - SIZEVALUE: mandatory, number, numeric base for radius calculation
@@ -58,17 +69,19 @@ There are two ways to start the wizard. If the graph is in debug mode there is a
 - x: optional, number, x position of fixed (pinned) node
 - y: optional, number, y position of fixed (pinned) node
 
-## Link Attributes (case sensitive)
+## Link Attributes
+
+Link attributes are case sensitive:
 
 - FROMID, mandatory, string, id of node, where a link starts (links are able to showing directions, see also [showLinkDirection](#showlinkdirection))
 - TOID, mandatory, string, id of node, where a link ends
 - STYLE, optional, string, 'solid' (default) or 'dashed'
 
-### Included Sample Data
+## Included Sample Data
 
 The following data (XML notation) is included in the source code. You can deliver your data in three formats: XML string, JSON string or JavaScript object (JSON).
 
-#### XML Notation Example
+### XML Notation Example
 
     <data>
         <nodes ID="7839" LABEL="KING is THE KING, you know?" COLORVALUE="10" SIZEVALUE="5000" 
@@ -109,7 +122,7 @@ The following data (XML notation) is included in the source code. You can delive
         <links FROMID="7934" TOID="7782" STYLE="solid" />
     </data>
 
-#### JSON Notation Example
+### JSON Notation Example
 
     {"data":
         {"nodes":[
@@ -155,7 +168,8 @@ The following data (XML notation) is included in the source code. You can delive
         }
     }
 
-## Method Overview
+
+## API Method Overview
 
 * [start](#start)
 * [render](#render)
@@ -209,14 +223,14 @@ The following data (XML notation) is included in the source code. You can delive
 * [version](#version)
 
 
-## start(dataObjectOrString)
+## start()
 
-This method starts the graph. You can configure your graph with all the available methods, but without the start method your changes will NOT take effect. You can pass new data to the start method. Data can be a XML string, JSON string or JavaScript object (JSON). If you use the APEX plugin, then the start method internally does the AJAX call to your Oracle database, but you can prevent this behavior by passing a data to this method. This also means, that you can use data from a textarea or a report for the APEX plugin, to overwrite the existing data and you do not need to configure any query to run this plugin. If you do so and you do not pass data to the start method on the very first call, then the plugin provides sample data - it is the same data with the [APEX online demo] (https://apex.oracle.com/pls/apex/f?p=18290) of this plugin, there is no query configured and you get therefor the sampledata :-)
+This method starts the graph. You can configure your graph with all the available methods, but without the start method your changes will NOT take effect. You can pass new data ([XML Notation Example](xml-notation-example), [JSON Notation Example](json-notation-example)) to the start method. Data can be a XML string, JSON string or JavaScript object (JSON). If you use the APEX plugin, then the start method internally does the AJAX call to your Oracle database, but you can prevent this behavior by passing a data to this method. This also means, that you can use data from a textarea or a report for the APEX plugin, to overwrite the existing data and you do not need to configure any query to run this plugin. If you do so and you do not pass data to the start method on the very first call, then the plugin provides sample data - it is the same data with the [APEX online demo] (https://apex.oracle.com/pls/apex/f?p=18290) of this plugin, there is no query configured and you get therefor the sampledata :-)
 
 
-## render(dataObjectOrString)
+## render()
 
-The render method does the same as the start method - the only difference is, that the render method does not try to load data, if you use the APEX plugin. You can use this method after changing options which need a render cycle to take the changes into effect:  
+The render method does the same as the [start](#start) method - the only difference is, that the render method does not try to load data, if you use the APEX plugin. You can use this method after changing options which need a render cycle to take the changes into effect:  
     
     example.minNodeRadius(4).maxNodeRadius(20).render();
 
