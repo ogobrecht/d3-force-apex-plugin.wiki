@@ -65,9 +65,12 @@ Node attributes are case sensitive:
 - INFOSTRING: optional, string, this string is shown as a tooltip - see also [showTooltips](#showtooltips) and [tooltipPosition](#tooltipposition)       
 - LINK: optional, string, URL to open on configurable event - see also [nodeEventToOpenLink](#nodeeventtoopenlink)
 - IMAGE: optional, string, URL to a background image for a node instead of a fill color
-- fixed: optional, boolean, fixed, x and y are native D3 attributes (they must be lowercase) 
+- fixed: optional, boolean, pin status of a node 
 - x: optional, number, x position of fixed (pinned) node
 - y: optional, number, y position of fixed (pinned) node
+
+Fixed, x and y are native D3 attributes - they must be lowercase
+
 
 ## Link Attributes
 
@@ -77,9 +80,11 @@ Link attributes are case sensitive:
 - TOID, mandatory, string, id of node, where a link ends
 - STYLE, optional, string, 'solid' (default) or 'dashed'
 
+
 ## Included Sample Data
 
 The following data (XML notation) is included in the source code. You can deliver your data in three formats: XML string, JSON string or JavaScript object (JSON).
+
 
 ### XML Notation Example
 
@@ -121,6 +126,7 @@ The following data (XML notation) is included in the source code. You can delive
         <links FROMID="7900" TOID="7698" STYLE="solid" />
         <links FROMID="7934" TOID="7782" STYLE="solid" />
     </data>
+
 
 ### JSON Notation Example
 
@@ -240,6 +246,7 @@ The render method does the same as the [start](#start) method - the only differe
 The resume method restarts only the force on your graph without a render cycle. This saves CPU time and can be useful if you change only things in your graph who do not need rendering to taking into effect:
 
     example.releaseFixedNodes().resume();
+
 
 ## showBorder()
 
@@ -619,7 +626,6 @@ Boolean. Gets or sets the debug mode. When debug is enabled, there is a link ren
 
 
 ## inspect()
-
 
 Shows the current closure object, which holds all functions, variables and data. This method expects no parameter and terminates the method chain.
 
