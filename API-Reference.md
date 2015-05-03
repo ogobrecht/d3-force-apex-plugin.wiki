@@ -1,10 +1,10 @@
 * [Introduction](#introduction)
-* [Node Attributes](node-attributes)
-* [Link Attributes](limk-attributes)
-* [Included Sample Data](included-sample-data)
-    * [XML Notation Example](xml-notation-example)
-    * [JSON Notation Example](json-notation-example)
-* [API Method Overview](api-method-overview)
+* [Node Attributes](#node-attributes)
+* [Link Attributes](#link-attributes)
+* [Included Sample Data](#included-sample-data)
+    * [XML Notation Example](#xml-notation-example)
+    * [JSON Notation Example](#json-notation-example)
+* [API Method Overview](#api-method-overview)
 
 
 ## Introduction
@@ -225,7 +225,7 @@ The following data (XML notation) is included in the source code. You can delive
 
 ## start()
 
-This method starts the graph. You can configure your graph with all the available methods, but without the start method your changes will NOT take effect. You can pass new data ([XML Notation Example](xml-notation-example), [JSON Notation Example](json-notation-example)) to the start method. Data can be a XML string, JSON string or JavaScript object (JSON). If you use the APEX plugin, then the start method internally does the AJAX call to your Oracle database, but you can prevent this behavior by passing a data to this method. This also means, that you can use data from a textarea or a report for the APEX plugin, to overwrite the existing data and you do not need to configure any query to run this plugin. If you do so and you do not pass data to the start method on the very first call, then the plugin provides sample data - it is the same data with the [APEX online demo] (https://apex.oracle.com/pls/apex/f?p=18290) of this plugin, there is no query configured and you get therefor the sampledata :-)
+This method starts the graph. You can configure your graph with all the available methods, but without the start method your changes will NOT take effect. You can pass new data ([XML Notation Example](#xml-notation-example), [JSON Notation Example](#json-notation-example)) to the start method. Data can be a XML string, JSON string or JavaScript object (JSON). If you use the APEX plugin, then the start method internally does the AJAX call to your Oracle database, but you can prevent this behavior by passing a data to this method. This also means, that you can use data from a textarea or a report for the APEX plugin, to overwrite the existing data and you do not need to configure any query to run this plugin. If you do so and you do not pass data to the start method on the very first call, then the plugin provides sample data - it is the same data with the [APEX online demo] (https://apex.oracle.com/pls/apex/f?p=18290) of this plugin, there is no query configured and you get therefor the sampledata :-)
 
 
 ## render()
