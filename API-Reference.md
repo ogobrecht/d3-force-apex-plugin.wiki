@@ -223,6 +223,7 @@ The following data (XML notation) is included in the source code. You can delive
 * [releaseFixedNodes](#releasefixednodes)
 * [positions](#positions)
 * [sampleData](#sampledata)
+* [data](#data)
 * [customize](#customize)
 * [debug](#debug)
 * [inspect](#inspect)
@@ -610,6 +611,16 @@ Gets or sets the sample data. This makes only sense before the first start, beca
 
     //later
     example.start('<node>...');
+
+
+## data()
+Gets the current graph data as JSON object. This method expects no parameter and terminates the method chain. Example:
+    
+    //JSON object
+    example.data();
+
+    //stringified JSON object
+    JSON.stringify(example.data());
 
 
 ## customize()
