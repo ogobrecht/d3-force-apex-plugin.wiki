@@ -4,6 +4,7 @@
 * [Included Sample Data](#included-sample-data)
     * [XML Notation Example](#xml-notation-example)
     * [JSON Notation Example](#json-notation-example)
+* [Example Queries](#example-queries)
 * [API Method Overview](#api-method-overview)
 
 
@@ -173,6 +174,196 @@ The following data (XML notation) is included in the source code. You can delive
             ]
         }
     }
+
+
+## Example Queries
+
+
+### Oracle - table emp
+
+This query is the base for the shipped sample data:
+
+    WITH 
+    nodes AS ( --> START YOUR NODES QUERY HERE 
+      SELECT XMLELEMENT( "nodes", xmlattributes( 
+             empno        AS id 
+           , ename        AS label 
+           , deptno       AS colorvalue 
+           , sal          AS sizevalue 
+         --, 'http://...' AS link          -- optional 
+         --, 'some text'  AS infostring    -- optional 
+         --, 'false'      AS labelcircular -- optional, overwrites the global labelsCircular 
+         --, 'http://...' AS image         -- optional, background image for a node instead of a fill color 
+         --, 'true'       AS "fixed"       -- optional | fixed, x and y are native D3 attributes 
+         --, 100          AS "x"           -- optional | they must be lowercase 
+         --, 100          AS "y"           -- optional | you can predefine a layout with these attributes 
+             ) ) AS xml_nodes 
+        FROM emp --< STOP YOUR NODES QUERY HERE 
+    ), 
+    links AS ( --> START YOUR LINKS QUERY HERE 
+      SELECT XMLELEMENT( "links", xmlattributes( 
+             empno             AS fromid 
+           , NVL( mgr, empno ) AS toid 
+         --, 'dashed'          AS style   -- optional, can be 'solid'(default) or 'dashed' 
+             ) ) AS xml_links 
+        FROM emp --< STOP YOUR LINKS QUERY HERE 
+    ) 
+    SELECT XMLSERIALIZE( DOCUMENT( XMLELEMENT( "data", 
+            ( SELECT XMLAGG( xml_nodes ) FROM nodes ), 
+            ( SELECT XMLAGG( xml_links ) FROM links ) ) ) INDENT ) AS single_clob_result 
+      FROM DUAL 
+
+
+### Oracle - data model of current schema
+
+With this query you can visualize the data model of the current schema. Tested on Oracle 11g. Some subqueries select more data then needed for the visualization - this could be a starting point for your own custom visualization.
+
+ATTENTION: I tried to speed up the dictionary queries by using the with clause and filtering each subquery for the desired tables. Also, I tried to get the correct NOT NULL informations from the dictionary, since the nullable column in user_tab_columns does not reflect table level not null constraints. If you play around with the query to find an own solution you can run in massive performance problems when you join directly the dictionary views.
+
+Many thanks to Adrian Billington for his excellent [article about working with long columns](http://www.oracle-developer.net/display.php?id=430). 
+
+    WITH tabs 
+         AS (  SELECT table_name --> filter your tables here, all other queries use tabs as filter for performance reasons 
+                    , NVL( num_rows, 0 ) AS num_rows 
+                    , CASE 
+                         WHEN table_name LIKE 'MAP%' THEN 'Mapping Table' 
+                         WHEN table_name IN ('Align this to your needs') THEN 'Lookup Table' 
+                         ELSE 'Data Table' 
+                      END 
+                         AS table_group 
+                 FROM user_tables) 
+       , cons 
+         AS (  SELECT x.owner --> working with long columns: http://www.oracle-developer.net/display.php?id=430 
+                    , x.constraint_name 
+                    , x.constraint_type 
+                    , x.table_name 
+                    , x.search_condition 
+                    , x.r_owner 
+                    , x.r_constraint_name 
+                    , x.delete_rule 
+                    , x.status 
+                 FROM XMLTABLE( '/ROWSET/ROW' 
+                                PASSING (  SELECT DBMS_XMLGEN.getxmltype( ' 
+                                    SELECT owner 
+                                         , constraint_name 
+                                         , constraint_type 
+                                         , table_name 
+                                         , search_condition 
+                                         , r_owner 
+                                         , r_constraint_name 
+                                         , delete_rule 
+                                         , status                                     
+                                      FROM user_constraints 
+                                     WHERE table_name IN (SELECT table_name FROM tabs)' ) 
+                                             FROM DUAL ) 
+                                COLUMNS owner VARCHAR2( 30 ) PATH 'OWNER' 
+                                      , constraint_name VARCHAR2( 30 ) PATH 'CONSTRAINT_NAME' 
+                                      , constraint_type VARCHAR2( 30 ) PATH 'CONSTRAINT_TYPE' 
+                                      , table_name VARCHAR2( 30 ) PATH 'TABLE_NAME' 
+                                      , search_condition VARCHAR2( 4000 ) PATH 'SEARCH_CONDITION' 
+                                      , r_owner VARCHAR2( 30 ) PATH 'R_OWNER' 
+                                      , r_constraint_name VARCHAR2( 30 ) PATH 'R_CONSTRAINT_NAME' 
+                                      , delete_rule VARCHAR2( 30 ) PATH 'DELETE_RULE' 
+                                      , status VARCHAR2( 30 ) PATH 'STATUS' ) x) 
+       , concols 
+         AS (  SELECT owner 
+                    , constraint_name 
+                    , table_name 
+                    , column_name 
+                    , position 
+                 FROM user_cons_columns 
+                WHERE table_name IN (SELECT table_name FROM tabs)) 
+       , nullables 
+         AS ( --> because of primary keys and not null constraints we have to select distinct here 
+             SELECT   DISTINCT table_name, column_name, is_not_null_constraint 
+                 FROM (  SELECT c.table_name 
+                              , cc.column_name 
+                              , c.constraint_name 
+                              , c.constraint_type 
+                              , c.search_condition 
+                              , CASE 
+                                   WHEN    constraint_type = 'P' 
+                                        OR REGEXP_COUNT( TRIM( c.search_condition ) 
+                                                       ,    '^"{0,1}' 
+                                                         || cc.column_name 
+                                                         || '"{0,1}\s+is\s+not\s+null$' 
+                                                       , 1 
+                                                       , 'i' ) = 1 THEN 
+                                      1 
+                                   ELSE 
+                                      0 
+                                END 
+                                   AS is_not_null_constraint 
+                           FROM cons c JOIN concols cc ON c.constraint_name = cc.constraint_name 
+                          WHERE c.constraint_type IN ('C', 'P')) 
+                WHERE is_not_null_constraint = 1) 
+       , tabcols 
+         AS (  SELECT t.table_name 
+                    , t.column_name 
+                    , t.data_type 
+                    , t.data_length 
+                    , t.data_precision 
+                    , t.data_scale 
+                    , t.nullable AS nullable_dict --> dict does not recognize table level not null constraints: working with long columns: http://www.oracle-developer.net/display.php?id=430 
+                    , CASE WHEN NVL( is_not_null_constraint, 0 ) = 0 THEN 'Y' ELSE 'N' END 
+                         AS nullable_cons 
+                 FROM user_tab_columns t 
+                      LEFT JOIN nullables n 
+                         ON     n.table_name = t.table_name 
+                            AND n.column_name = t.column_name 
+                WHERE t.table_name IN (SELECT table_name FROM tabs)) 
+       , fk 
+         AS (  SELECT concols.table_name AS source_table 
+                    , concols.column_name AS source_column 
+                    , r_concols.table_name AS target_table 
+                    , r_concols.column_name AS target_column 
+                    , cons.status 
+                    , tabcols.nullable_cons 
+                    ,    LOWER( concols.table_name ) 
+                      || '.' 
+                      || LOWER( concols.column_name ) 
+                      || ' => ' 
+                      || LOWER( r_concols.table_name ) 
+                      || '.' 
+                      || LOWER( r_concols.column_name ) 
+                         AS fk_description 
+                 FROM cons 
+                      JOIN concols ON cons.constraint_name = concols.constraint_name 
+                      JOIN concols r_concols ON cons.r_constraint_name = r_concols.constraint_name 
+                      JOIN tabcols 
+                         ON     concols.table_name = tabcols.table_name 
+                            AND concols.column_name = tabcols.column_name 
+                WHERE     cons.constraint_type = 'R' 
+                      AND cons.status = 'ENABLED') 
+       , nodes 
+         AS ( --> START YOUR NODES QUERY HERE 
+             SELECT   XMLELEMENT( "nodes" 
+                                , xmlattributes( LOWER( table_name ) AS id 
+                                               , LOWER( table_name ) AS label 
+                                               , table_group AS colorvalue 
+                                               , num_rows AS sizevalue ) ) 
+                         AS xml_nodes 
+                 FROM tabs --< STOP YOUR NODES QUERY HERE 
+                          ) 
+       , links 
+         AS ( --> START YOUR LINKS QUERY HERE 
+             SELECT   XMLELEMENT( "links" 
+                                , xmlattributes( LOWER( source_table ) AS fromid 
+                                               , LOWER( target_table ) AS toid 
+                                               , CASE nullable_cons 
+                                                    WHEN 'Y' THEN 'dashed' 
+                                                    WHEN 'N' THEN 'solid' 
+                                                 END AS style ) 
+                                , status ) 
+                         AS xml_links 
+                 FROM fk --< STOP YOUR LINKS QUERY HERE 
+                        ) 
+      SELECT XMLSERIALIZE( DOCUMENT ( XMLELEMENT( "data" 
+                                                , ( SELECT XMLAGG( xml_nodes ) FROM nodes ) 
+                                                , ( SELECT XMLAGG( xml_links ) FROM links ) ) ) 
+                           INDENT ) 
+                AS single_clob_result 
+        FROM DUAL
 
 
 ## API Method Overview
