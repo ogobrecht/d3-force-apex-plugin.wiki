@@ -225,10 +225,10 @@ Many thanks to Adrian Billington for his excellent [article about working with l
     WITH tabs 
          AS (  SELECT table_name --> filter your tables here, all other queries use tabs as filter for performance reasons 
                     , NVL( num_rows, 0 ) AS num_rows 
-                    , CASE 
+                    , CASE --> used for coloring the nodes in the graph, align this to your needs
                          WHEN table_name LIKE 'MAP%' THEN 'Mapping Table' 
-                         WHEN table_name IN ('Align this to your needs') THEN 'Lookup Table' 
-                         ELSE 'Data Table' 
+                         WHEN table_name LIKE 'CTLG%' THEN 'Lookup Table' 
+                         ELSE 'Data Table'
                       END 
                          AS table_group 
                  FROM user_tables) 
