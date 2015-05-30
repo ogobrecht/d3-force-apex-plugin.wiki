@@ -222,18 +222,23 @@ ATTENTION: I tried to speed up the dictionary queries by using the with clause a
 
 Many thanks to Adrian Billington for his excellent [article about working with long columns](http://www.oracle-developer.net/display.php?id=430). 
 
-    WITH tabs 
-         AS (  SELECT table_name --> filter your tables here, all other queries use tabs as filter for performance reasons 
+WITH --> filter your tables here, all other queries use tabs as filter for performance reasons 
+        tabs 
+         AS (  SELECT table_name 
                     , NVL( num_rows, 0 ) AS num_rows 
-                    , CASE --> used for coloring the nodes in the graph, align this to your needs
+                    , CASE --> used for coloring the nodes in the graph, align this to your needs 
                          WHEN table_name LIKE 'MAP%' THEN 'Mapping Table' 
                          WHEN table_name LIKE 'CTLG%' THEN 'Lookup Table' 
-                         ELSE 'Data Table'
+                         ELSE 'Data Table' 
                       END 
                          AS table_group 
-                 FROM user_tables) 
+                 FROM user_tables 
+                WHERE table_name NOT LIKE 'PLSQL%') 
+       --> Working with long columns: http://www.oracle-developer.net/display.php?id=430 
+       --> If you get the following error, please try the alternative solution with the get_long_search_condition function 
+       --> ORA-31011: XML parsing failed ORA-19202: Error occurred in XML processing LPX-00231: invalid character 61 ('=') found in a Name or Nmtoken 
        , cons 
-         AS (  SELECT x.owner --> working with long columns: http://www.oracle-developer.net/display.php?id=430 
+         AS (  SELECT x.owner 
                     , x.constraint_name 
                     , x.constraint_type 
                     , x.table_name 
@@ -244,17 +249,17 @@ Many thanks to Adrian Billington for his excellent [article about working with l
                     , x.status 
                  FROM XMLTABLE( '/ROWSET/ROW' 
                                 PASSING (  SELECT DBMS_XMLGEN.getxmltype( ' 
-                                    SELECT owner 
-                                         , constraint_name 
-                                         , constraint_type 
-                                         , table_name 
-                                         , search_condition 
-                                         , r_owner 
-                                         , r_constraint_name 
-                                         , delete_rule 
-                                         , status                                     
-                                      FROM user_constraints 
-                                     WHERE table_name IN (SELECT table_name FROM tabs)' ) 
+                                       SELECT owner 
+                                            , constraint_name 
+                                            , constraint_type 
+                                            , table_name 
+                                            , search_condition 
+                                            , r_owner 
+                                            , r_constraint_name 
+                                            , delete_rule 
+                                            , status 
+                                         FROM user_constraints 
+                                        WHERE table_name IN (SELECT table_name FROM tabs)' ) 
                                              FROM DUAL ) 
                                 COLUMNS owner VARCHAR2( 30 ) PATH 'OWNER' 
                                       , constraint_name VARCHAR2( 30 ) PATH 'CONSTRAINT_NAME' 
@@ -265,6 +270,33 @@ Many thanks to Adrian Billington for his excellent [article about working with l
                                       , r_constraint_name VARCHAR2( 30 ) PATH 'R_CONSTRAINT_NAME' 
                                       , delete_rule VARCHAR2( 30 ) PATH 'DELETE_RULE' 
                                       , status VARCHAR2( 30 ) PATH 'STATUS' ) x) 
+       -----> Alternative solution: Helperfunction ---------------------------------- 
+       --  CREATE OR REPLACE FUNCTION get_long_search_condition( p_constraint_name IN VARCHAR2 ) 
+       --     RETURN VARCHAR2 
+       --  AS 
+       --     v_return LONG; 
+       --  BEGIN 
+       --     FOR i IN (  SELECT search_condition 
+       --                   FROM user_constraints 
+       --                  WHERE constraint_name = p_constraint_name ) LOOP 
+       --        v_return := SUBSTR( i.search_condition, 1, 4000 ); 
+       -- 
+       --        RETURN v_return; 
+       --     END LOOP; 
+       --  END; 
+       -----> Alternative solution: SQL -------------------------------------------- 
+       --  , cons 
+       --    AS (  SELECT owner 
+       --               , constraint_name 
+       --               , constraint_type 
+       --               , table_name 
+       --               , get_long_search_condition( constraint_name ) AS search_condition 
+       --               , r_owner 
+       --               , r_constraint_name 
+       --               , delete_rule 
+       --               , status 
+       --            FROM user_constraints 
+       --           WHERE table_name IN (SELECT table_name FROM tabs)) 
        , concols 
          AS (  SELECT owner 
                     , constraint_name 
@@ -273,30 +305,25 @@ Many thanks to Adrian Billington for his excellent [article about working with l
                     , position 
                  FROM user_cons_columns 
                 WHERE table_name IN (SELECT table_name FROM tabs)) 
-       , nullables 
-         AS ( --> because of primary keys and not null constraints we have to select distinct here 
-             SELECT   DISTINCT table_name, column_name, is_not_null_constraint 
+       , connotnulls 
+         AS ( --> because of primary keys and not null check constraints we have to select distinct here 
+             SELECT   DISTINCT table_name, column_name, nullable 
                  FROM (  SELECT c.table_name 
                               , cc.column_name 
                               , c.constraint_name 
                               , c.constraint_type 
                               , c.search_condition 
-                              , CASE 
-                                   WHEN    constraint_type = 'P' 
-                                        OR REGEXP_COUNT( TRIM( c.search_condition ) 
-                                                       ,    '^"{0,1}' 
-                                                         || cc.column_name 
-                                                         || '"{0,1}\s+is\s+not\s+null$' 
-                                                       , 1 
-                                                       , 'i' ) = 1 THEN 
-                                      1 
-                                   ELSE 
-                                      0 
-                                END 
-                                   AS is_not_null_constraint 
+                              , 'N' AS nullable 
                            FROM cons c JOIN concols cc ON c.constraint_name = cc.constraint_name 
-                          WHERE c.constraint_type IN ('C', 'P')) 
-                WHERE is_not_null_constraint = 1) 
+                          WHERE     c.status = 'ENABLED' 
+                                AND (   c.constraint_type = 'P' 
+                                     OR     c.constraint_type = 'C' 
+                                        AND REGEXP_COUNT( TRIM( c.search_condition ) 
+                                                        ,    '^"{0,1}' 
+                                                          || cc.column_name 
+                                                          || '"{0,1}\s+is\s+not\s+null$' 
+                                                        , 1 
+                                                        , 'i' ) = 1 ))) 
        , tabcols 
          AS (  SELECT t.table_name 
                     , t.column_name 
@@ -305,28 +332,17 @@ Many thanks to Adrian Billington for his excellent [article about working with l
                     , t.data_precision 
                     , t.data_scale 
                     , t.nullable AS nullable_dict --> dict does not recognize table level not null constraints: working with long columns: http://www.oracle-developer.net/display.php?id=430 
-                    , CASE WHEN NVL( is_not_null_constraint, 0 ) = 0 THEN 'Y' ELSE 'N' END 
-                         AS nullable_cons 
+                    , NVL( n.nullable, 'Y' ) AS nullable_cons 
                  FROM user_tab_columns t 
-                      LEFT JOIN nullables n 
-                         ON     n.table_name = t.table_name 
-                            AND n.column_name = t.column_name 
+                      LEFT JOIN connotnulls n 
+                         ON     t.table_name = n.table_name 
+                            AND t.column_name = n.column_name 
                 WHERE t.table_name IN (SELECT table_name FROM tabs)) 
        , fk 
          AS (  SELECT concols.table_name AS source_table 
-                    , concols.column_name AS source_column 
                     , r_concols.table_name AS target_table 
-                    , r_concols.column_name AS target_column 
                     , cons.status 
                     , tabcols.nullable_cons 
-                    ,    LOWER( concols.table_name ) 
-                      || '.' 
-                      || LOWER( concols.column_name ) 
-                      || ' => ' 
-                      || LOWER( r_concols.table_name ) 
-                      || '.' 
-                      || LOWER( r_concols.column_name ) 
-                         AS fk_description 
                  FROM cons 
                       JOIN concols ON cons.constraint_name = concols.constraint_name 
                       JOIN concols r_concols ON cons.r_constraint_name = r_concols.constraint_name 
@@ -338,8 +354,8 @@ Many thanks to Adrian Billington for his excellent [article about working with l
        , nodes 
          AS ( --> START YOUR NODES QUERY HERE 
              SELECT   XMLELEMENT( "nodes" 
-                                , xmlattributes( LOWER( table_name ) AS id 
-                                               , LOWER( table_name ) AS label 
+                                , xmlattributes( table_name AS id 
+                                               , table_name AS label 
                                                , table_group AS colorvalue 
                                                , num_rows AS sizevalue ) ) 
                          AS xml_nodes 
@@ -348,8 +364,8 @@ Many thanks to Adrian Billington for his excellent [article about working with l
        , links 
          AS ( --> START YOUR LINKS QUERY HERE 
              SELECT   XMLELEMENT( "links" 
-                                , xmlattributes( LOWER( source_table ) AS fromid 
-                                               , LOWER( target_table ) AS toid 
+                                , xmlattributes( source_table AS fromid 
+                                               , target_table AS toid 
                                                , CASE nullable_cons 
                                                     WHEN 'Y' THEN 'dashed' 
                                                     WHEN 'N' THEN 'solid' 
@@ -364,7 +380,6 @@ Many thanks to Adrian Billington for his excellent [article about working with l
                            INDENT ) 
                 AS single_clob_result 
         FROM DUAL
-
 
 ## API Method Overview
 
