@@ -222,7 +222,7 @@ ATTENTION: I tried to speed up the dictionary queries by using the with clause a
 
 Many thanks to Adrian Billington for his excellent [article about working with long columns](http://www.oracle-developer.net/display.php?id=430). 
 
-WITH --> filter your tables here, all other queries use tabs as filter for performance reasons 
+    WITH --> filter your tables here, all other queries use tabs as filter for performance reasons 
         tabs 
          AS (  SELECT table_name 
                     , NVL( num_rows, 0 ) AS num_rows 
