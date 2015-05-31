@@ -864,7 +864,7 @@ adds 10 to x position and -5 to y position on all fixed nodes. ATTENTION: If ali
 
 ## releaseFixedNodes()
 
-Command method (has no get or set function and expects no parameter):
+Command method (has no get or set function and expects no parameter): Release all fixed (pinned) nodes:
 
     example.releaseFixedNodes().resume();
 
