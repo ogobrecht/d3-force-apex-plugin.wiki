@@ -174,8 +174,7 @@ The following data (XML notation) is included in the source code. You can delive
             ]
         }
     }
-
-
+    
 ## Example Queries
 
 
@@ -212,8 +211,7 @@ This query is the base for the shipped sample data:
             ( SELECT XMLAGG( xml_nodes ) FROM nodes ), 
             ( SELECT XMLAGG( xml_links ) FROM links ) ) ) INDENT ) AS single_clob_result 
       FROM DUAL 
-
-
+      
 ### Oracle - data model of current schema
 
 With this query you can visualize the data model of the current schema. Tested on Oracle 11g. Some subqueries select more data then needed for the visualization - this could be a starting point for your own custom visualization.
@@ -387,6 +385,7 @@ Many thanks to Adrian Billington for his excellent [article about working with l
 * [render](#render)
 * [resume](#resume)
 * [showBorder](#showborder)
+* [showLegend](#showlegend)
 * [showSelfLinks](#showselflinks)
 * [showLinkDirection](#showlinkdirection)
 * [showTooltips](#showtooltips)
@@ -396,6 +395,11 @@ Many thanks to Adrian Billington for his excellent [article about working with l
 * [dragMode](#dragmode)
 * [pinMode](#pinmode)
 * [lassoMode](#lassomode)
+* [zoomMode](#zoommode)
+* [minZoomFactor](#minzoomfactor)
+* [maxZoomFactor](#maxzoomfactor)
+* [zoom](#zoom)
+* [zoomSmooth](#zoomsmooth)
 * [alignFixedNodesToGrid](#alignfixednodestogrid)
 * [gridSize](#gridsize)
 * [nodeEventToStopPinMode](#nodeeventtostoppinmode)
@@ -405,6 +409,7 @@ Many thanks to Adrian Billington for his excellent [article about working with l
 * [autoRefresh](#autorefresh)
 * [refreshInterval](#refreshinterval)
 * [useDomParentWidth](#usedomparentwidth)
+* [domParentWidth](#domparentwidth)
 * [width](#width)
 * [height](#height)
 * [minNodeRadius](#minnoderadius)
@@ -430,6 +435,7 @@ Many thanks to Adrian Billington for his excellent [article about working with l
 * [positions](#positions)
 * [sampleData](#sampledata)
 * [data](#data)
+* [nodeDataById](#nodedatabyid)
 * [customize](#customize)
 * [debug](#debug)
 * [inspect](#inspect)
@@ -457,7 +463,14 @@ The resume method restarts only the force on your graph without a render cycle. 
 
 ## showBorder()
 
-Boolean. If true, a class named border is added to the SVG element, if false the class will be removed. It depends on you to change the css for this class. In the default the border will be "1px solid silver" with a border radius of 5px.
+Boolean. If true, a class named border is added to the SVG element, if false the class will be removed. 
+
+It is up to you to change the css for this class. The default is "1px solid silver" with a border radius of 5px.
+
+
+## showLegend()
+
+Boolean. If true, a legend for all COLORVALUEs in the node data is rendered in the bottom left corner of the graph.
 
 
 ## showSelfLinks()
@@ -482,14 +495,23 @@ Can be "node", "svgTopLeft" or "svgTopRight".
 
 ## colorScheme()
 
-Can be "color20", "color20b", "color20c", "color10" or "direct".  The first four use the color functions provided by D3, which return up to 20 colors for the given keywords for your data attribute COLORVALUE - this can be a text like a department name or a postal zip code. With the last option you can provide direct css color values in your data like blue or #123456.
+Can be "color20", "color20b", "color20c", "color10" or "direct".  
+
+The first four use the color functions provided by D3, which return up to 20 colors for the given keywords for your data attribute COLORVALUE - this can be a text like a department name or a postal zip code. With the last option you can provide direct css color values in your data like blue or #123456.
+
+
+## showLabels()
+
+Boolean. If true, labels are rendered on top of the nodes.
 
 
 ## labelsCircular()
 
-Boolean. If true, then the labels are rendered along a path around the nodes. You can overwrite this attribute on node level by setting a attribute called LABELCIRCULAR on the node to true or false. As an example you can see this in the online demo on the node named KING.
+Boolean. If true, then the labels are rendered along a path around the nodes. 
 
-Attention: If you set the LABELCIRCULAR attribute a specific or all nodes, then the global configuration parameter labelsCircular has no effect on these nodes and is also not changeable in the customize wizard.
+You can overwrite this attribute on node level by setting a attribute called LABELCIRCULAR on the node to true or false. As an example you can see this in the online demo on the node named KING.
+
+ATTENTION: If you set the LABELCIRCULAR attribute a specific or all nodes, then the global configuration parameter labelsCircular has no effect on these nodes and is also not changeable in the customize wizard.
 
 
 ## dragMode()
@@ -504,7 +526,51 @@ Boolean. If true, the nodes are fixed (pinned) at the end of a drag event.
 
 ## lassoMode()
 
-Boolean. If true, you can select nodes with a lasso. See also [onLassoStartFunction](#onlassostartfunction) and [onLassoEndFunction](#onlassoendfunction)
+Boolean. If true, you can select nodes with a lasso. 
+
+See also [onLassoStartFunction](#onlassostartfunction) and [onLassoEndFunction](#onlassoendfunction)
+
+
+## zoomMode()
+
+Boolean. If true, you can zoom and pan the graph. 
+
+ATTENTION: When zoomMode is set to true then the lassoMode is only working with the pressed alt or shift key .
+
+KNOWN BUG: In iOS it is after the first zoom event no more possible, to drag a node - instead the whole graph is
+moved - this is, because iOS Safari provide a wrong event.target.tagName. Also a problem: your are not able to press 
+the alt or shift key - if you want to use lasso and zoom together on a touch device, you have to provide a workaround. 
+One possible way is to provide a button, which turns zoom mode on and off with the API zoomMode method - then the user 
+has the choice between these two modes - not comfortable, but working.
+
+
+## minZoomFactor()
+
+Number. The minimum possible zoom factor.
+
+
+## maxZoomFactor()
+
+Number. The maximum possible zoom factor.
+
+
+## zoom()
+
+This method expects three parameters: centerX, centerY, viewportWidth. If zoomMode is set to true, then the graph is centered to the given position and scaled to the calculated scale factor (effective graph with / viewportWidth). The reason to have a viewportWidth instead of a scale factor is, that you can rely on given data like the coordinates and radius of a node without calculating the scale factor by yourself - you define your desired viewport width and the zoom method is calculating the neccesary scale factor for this viewport width. If the calculated scale factor is less then or greater then the configured minimum and maximum scale factors, then these configured scale factors are used. The reason for this a good user experience, since the graph would be otherwise falling back on these scale factors when the user is scaling the graph by mouse or touch events. Example
+
+    var node = example.nodeDataById('9999');
+    example.zoom(node.x, node.y, node.radius * 6);
+
+
+## zoomSmooth()
+
+This method does the same as the [zoom](#zoom) method - the difference is, that the zoom is animated in a nice way and there is a optional fourth parameter for the duration of the transition, which defaults to 1500ms. Example:
+
+    var node = example.nodeDataById('8888');
+    example.zoomSmooth(node.x, node.y, node.radius * 6); // default duration of 1500ms
+
+    var node = example.nodeDataById('9999');
+    example.zoomSmooth(node.x, node.y, node.radius * 6, 3000); // duration of 3000ms
 
 
 ## alignFixedNodesToGrid()
@@ -558,6 +624,13 @@ Numeric. The refresh interval in milliseconds.
 ## useDomParentWidth()
 
 Boolean. If true, the width of the chart(SVG element) is aligned to its DOM parent element.
+
+
+## domParentWidth()
+
+Returns the current with of the graphs DOM parent. This method expects no parameter and terminates the method chain.
+
+If the option useDomParentWidth is set to true, then this is the effective width of the graph - independent of the configured width.
 
 
 ## width()
@@ -810,6 +883,7 @@ Numeric. Gets or sets the current positions of all nodes. This lets you save and
 
 
 ## sampleData()
+
 Gets or sets the sample data. This makes only sense before the first start, because only on the first start without data available the sample data is used. After the first start you can provide new data with the start method. Example:
     
     //first start
@@ -820,13 +894,25 @@ Gets or sets the sample data. This makes only sense before the first start, beca
 
 
 ## data()
-Gets the current graph data as JSON object. This method expects no parameter and terminates the method chain. Example:
+
+Returns the current graph data as JSON object. This method expects no parameter and terminates the method chain. Example:
     
     //JSON object
     example.data();
 
     //stringified JSON object
     JSON.stringify(example.data());
+    
+    
+## nodeDataById()
+
+String. Returns the data from a specific node as JSON object. This method expects a node ID as parameter and terminates the method chain. Example:
+    
+    //get the data from the node with the ID 8888
+    example.nodeDataById('8888');
+
+    //get the data from the node with the ID 'myAlphanumericID'
+    example.nodeDataById('myAlphanumericID');
 
 
 ## customize()
