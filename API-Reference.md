@@ -18,18 +18,19 @@ Here a simple HTML example to show which files have to be loaded to get a networ
     <head>
         <meta charset="utf-8">
         <title>D3 Force APEX Plugin</title>
-        <link  href="css/d3-force-1.1.0.css" rel="stylesheet" type="text/css">
+        <link  href="css/d3-force-1.3.0.css" rel="stylesheet" type="text/css">
         <script src="lib/x2js/xml2json-modified-1.1.5.min.js"></script>
-        <script src="lib/d3/d3-3.5.3.min.js"></script>
-        <script src="lib/d3/d3-plugin-lasso-2015-01-07.min.js"></script>
-        <script src="js/d3-force-1.1.0.min.js"></script>
+        <script src="lib/d3/d3-3.5.5.min.js"></script>
+        <script src="lib/d3/d3-plugin-lasso-modified-2015-05-25.min.js"></script>
+        <script src="js/d3-force-1.3.0.min.js"></script>
     </head>
     
     <body
         onload="example = net_gobrechts_d3_force()
             .debug(true)
             .lassoMode(true)
-            .onLassoEndFunction( function(event,data){ console.log('Lasso end data:', data); } )
+            .onLassoEndFunction( function(event, data){ console.log('Lasso end data:', data); } )
+            .zoomMode(true)
             .start();">
     </body>
     
@@ -386,6 +387,7 @@ Many thanks to Adrian Billington for his excellent [article about working with l
 * [resume](#resume)
 * [showBorder](#showborder)
 * [showLegend](#showlegend)
+* [showLoadingIndicatorOnAjaxCall](#showloadingindicatoronajaxcall)
 * [showSelfLinks](#showselflinks)
 * [showLinkDirection](#showlinkdirection)
 * [showTooltips](#showtooltips)
@@ -432,6 +434,7 @@ Many thanks to Adrian Billington for his excellent [article about working with l
 * [onLassoEndFunction](#onlassoendfunction)
 * [moveFixedNodes](#movefixednodes)
 * [releaseFixedNodes](#releasefixednodes)
+* [showLoadingIndicator] (#showloadingindicator)
 * [positions](#positions)
 * [sampleData](#sampledata)
 * [data](#data)
@@ -471,6 +474,19 @@ It is up to you to change the css for this class. The default is "1px solid silv
 ## showLegend()
 
 Boolean. If true, a legend for all COLORVALUEs in the node data is rendered in the bottom left corner of the graph.
+
+
+## showLoadingIndicatorOnAjaxCall()
+
+Boolean. If true, a loading indicator is shown when used as a APEX plugin during the AJAX calls. If you want to show 
+the loading indicator in a standalone implementation you can show and hide the loading indicator directly with the API
+method [showLoadingIndicator] (#showloadingindicator):
+                    
+    // Show:
+    'example.showLoadingIndicator(true);'
+
+    // Hide: 
+    'example.showLoadingIndicator(false);'
 
 
 ## showSelfLinks()
@@ -867,6 +883,17 @@ adds 10 to x position and -5 to y position on all fixed nodes. ATTENTION: If ali
 Command method (has no get or set function and expects no parameter): Release all fixed (pinned) nodes:
 
     example.releaseFixedNodes().resume();
+    
+    
+## showLoadingIndicator()
+
+Command method, boolean, shows or hides the loading indicator:
+
+    // Show:
+    'example.showLoadingIndicator(true);'
+
+    // Hide: 
+    'example.showLoadingIndicator(false);'
 
 
 ## positions()
