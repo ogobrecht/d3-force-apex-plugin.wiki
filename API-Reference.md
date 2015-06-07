@@ -483,10 +483,10 @@ the loading indicator in a standalone implementation you can show and hide the l
 method [showLoadingIndicator] (#showloadingindicator):
                     
     // Show:
-    'example.showLoadingIndicator(true);'
+    example.showLoadingIndicator(true);
 
     // Hide: 
-    'example.showLoadingIndicator(false);'
+    example.showLoadingIndicator(false);
 
 
 ## showSelfLinks()
@@ -890,10 +890,10 @@ Command method (has no get or set function and expects no parameter): Release al
 Command method, boolean, shows or hides the loading indicator:
 
     // Show:
-    'example.showLoadingIndicator(true);'
+    example.showLoadingIndicator(true);
 
     // Hide: 
-    'example.showLoadingIndicator(false);'
+    example.showLoadingIndicator(false);
 
 
 ## positions()
