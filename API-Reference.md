@@ -12,6 +12,7 @@
         * [resume](#resume)
         * [zoom](#zoom)
         * [zoomSmooth](#zoomsmooth)
+        * [transform](#transform)
         * [moveFixedNodes](#movefixednodes)
         * [releaseFixedNodes](#releasefixednodes)
         * [positions](#positions)
@@ -39,6 +40,8 @@
         * [showLabels](#showlabels)
         * [labelsCircular](#labelscircular)
         * [labelDistance](#labeldistance)
+        * [preventLabelOverlappingOnForceEnd](#preventLabelOverlappingOnForceEnd)
+        * [labelPlacementIterations](#labelPlacementIterations)
         * [showTooltips](#showtooltips)
         * [tooltipPosition](#tooltipposition)
         * [alignFixedNodesToGrid](#alignfixednodestogrid)
@@ -85,19 +88,17 @@ Here a simple HTML example to show which files have to be loaded to get a networ
 
     <!DOCTYPE html>
     <html>
-    
+
     <head>
         <meta charset="utf-8">
         <title>D3 Force APEX Plugin</title>
-        <link  href="css/d3-force-1.3.0.css" rel="stylesheet" type="text/css">
-        <script src="lib/x2js/xml2json-modified-1.1.5.min.js"></script>
-        <script src="lib/d3/d3-3.5.5.min.js"></script>
-        <script src="lib/d3/d3-plugin-lasso-modified-2015-05-25.min.js"></script>
-        <script src="js/d3-force-1.4.0.min.js"></script>
+        <link  href="css/d3-force-2.0.0.css" rel="stylesheet" type="text/css">
+        <script src="lib/d3/d3-3.5.6.min.js"></script>
+        <script src="js/d3-force-2.0.0.min.js"></script>
     </head>
-    
+
     <body
-        onload="example = net_gobrechts_d3_force()
+        onload="example = netGobrechtsD3Force()
             .debug(true)
             .lassoMode(true)
             .onLassoEndFunction( function(event, data){ console.log('Lasso end triggered - data:', data); } )
@@ -107,16 +108,16 @@ Here a simple HTML example to show which files have to be loaded to get a networ
             .useDomParentWidth(false) //true can be useful for responsive layouts
             .start();">
     </body>
-    
+
     </html>
 
-As you can see, you have to initialize a variable with the d3 force function before you can interact with the graph. In the example above you see also 
+As you can see, you have to initialize a variable with the d3 force function before you can interact with the graph. In the example above you see also
 
-    var example = net_gobrechts_d3_force.start(); //shortest possible way to get a graph up and running with the shipped sample data
- 
+    var example = netGobrechtsD3Force.start(); //shortest possible way to get a graph up and running with the shipped sample data
+
 In the shortest possible example above the graph is directly started with the start method. You can use method chaining to configure the chart and interact with it:
 
-    var example = net_gobrechts_d3_force('domContainerToAppendTheGraph', 
+    var example = netGobrechtsD3Force('domContainerToAppendTheGraph',
                                          {"width":"700","height":"500"})
       .onNodeClickFunction( function(event,data){ console.log(event,data,this); } )
       .debug(true)
@@ -127,17 +128,17 @@ In the example above you see two parameters to initialize the graph - both are o
 There are two ways to start the wizard. If the graph is in debug mode there is a link "Customize Me" rendered in the graph. The other way is to directly start the wizard by setting the customize option to true:
 
     example.customize(true).start(dataObjectOrString);
-    
+
 Each configuration option is also implemented as a get and set method. This means, instead of providing a configuration object you can use method chaining to configure your graph (you can see this in the very first example above). This is also useful to reconfigure your graph after the initial start:
-    
+
     example.width();             //get the current graph width
     example.width(700).resume(); //set the current graph width and resume the force for centering the graph
     example.width(700).start();  //set the current graph width and (re)start the graph for centering
-                                 //resume needs less work in the browser than start, which does all the work on the input data 
-        
+                                 //resume needs less work in the browser than start, which does all the work on the input data
+
 ATTENTION: Some options/methods are instantly working, some needs a resume of the graph force, some needs a complete render cycle with the start or render method. Please have also a look in the method descriptions for [start](#start), [render](#render), [resume](#resume).
-    
-   
+
+
 ## Node Attributes
 
 Node attributes are case sensitive:
@@ -150,7 +151,7 @@ Node attributes are case sensitive:
 - INFOSTRING: optional, string, this string is shown as a tooltip - see also [showTooltips](#showtooltips) and [tooltipPosition](#tooltipposition)       
 - LINK: optional, string, URL to open on configurable event - see also [nodeEventToOpenLink](#nodeeventtoopenlink)
 - IMAGE: optional, string, URL to a background image for a node instead of a fill color
-- fixed: optional, boolean, pin status of a node 
+- fixed: optional, boolean, pin status of a node
 - x: optional, number, x position of fixed (pinned) node
 - y: optional, number, y position of fixed (pinned) node
 
@@ -174,8 +175,8 @@ The following data (XML notation) is included in the source code. You can delive
 ### XML Notation Example
 
     <data>
-        <nodes ID="7839" LABEL="KING is THE KING, you know?" COLORVALUE="10" COLORLABEL="Accounting" SIZEVALUE="5000" 
-            LABELCIRCULAR="true" LINK="http://apex.oracle.com/" 
+        <nodes ID="7839" LABEL="KING is THE KING, you know?" COLORVALUE="10" COLORLABEL="Accounting" SIZEVALUE="5000"
+            LABELCIRCULAR="true" LINK="http://apex.oracle.com/"
             INFOSTRING="This visualization is based on the well known emp table." />
         <nodes ID="7698" LABEL="BLAKE" COLORVALUE="30" COLORLABEL="Sales" SIZEVALUE="2850" />
         <nodes ID="7782" LABEL="CLARK" COLORVALUE="10" COLORLABEL="Accounting" SIZEVALUE="2450" />
@@ -190,11 +191,11 @@ The following data (XML notation) is included in the source code. You can delive
         <nodes ID="7876" LABEL="ADAMS" COLORVALUE="20" COLORLABEL="Research" SIZEVALUE="1100" />
         <nodes ID="7900" LABEL="JAMES" COLORVALUE="30" COLORLABEL="Sales" SIZEVALUE="950" />
         <nodes ID="7934" LABEL="MILLER" COLORVALUE="10" COLORLABEL="Accounting" SIZEVALUE="1300" />
-        <nodes ID="8888" LABEL="Who am I?" COLORVALUE="green" COLORLABEL="unspecified" SIZEVALUE="2000" 
-            LINK="https://github.com/ogobrecht/d3-force-apex-plugin/wiki/API-Reference#nodelinktarget" 
+        <nodes ID="8888" LABEL="Who am I?" COLORVALUE="green" COLORLABEL="unspecified" SIZEVALUE="2000"
+            LINK="https://github.com/ogobrecht/d3-force-apex-plugin/wiki/API-Reference#nodelinktarget"
             INFOSTRING="This is a good question. Think about it." />
-        <nodes ID="9999" LABEL="Where I am?" COLORVALUE="#f00" COLORLABEL="unspecified" SIZEVALUE="1000" 
-            LINK="https://github.com/ogobrecht/d3-force-apex-plugin/wiki/API-Reference#nodelinktarget" 
+        <nodes ID="9999" LABEL="Where I am?" COLORVALUE="#f00" COLORLABEL="unspecified" SIZEVALUE="1000"
+            LINK="https://github.com/ogobrecht/d3-force-apex-plugin/wiki/API-Reference#nodelinktarget"
             INFOSTRING="This is a good question. What do you think?" />
         <links FROMID="7839" TOID="7839" STYLE="dashed" />
         <links FROMID="7698" TOID="7839" STYLE="solid" />
@@ -258,7 +259,7 @@ The following data (XML notation) is included in the source code. You can delive
             ]
         }
     }
-    
+
 
 ## Example Queries
 
@@ -266,10 +267,10 @@ The following data (XML notation) is included in the source code. You can delive
 ### Oracle - table emp
 
     This query is the base for the shipped sample data:
-    
-    WITH 
+
+    WITH
     nodes AS ( --> START YOUR NODES QUERY HERE
-      SELECT XMLELEMENT( "nodes", xmlattributes( 
+      SELECT XMLELEMENT( "nodes", xmlattributes(
              empno        AS id
            , ename        AS label
            , sal          AS sizevalue
@@ -280,24 +281,24 @@ The following data (XML notation) is included in the source code. You can delive
          --, 'false'      AS labelcircular -- optional, overwrites the global labelsCircular
          --, 'http://...' AS image         -- optional, background image for a node instead of a fill color
          --, 'true'       AS "fixed"       -- optional | fixed, x and y are native D3 attributes
-         --, 100          AS "x"           -- optional | they must be lowercase 
+         --, 100          AS "x"           -- optional | they must be lowercase
          --, 100          AS "y"           -- optional | you can predefine a layout with these attributes
              ) ) AS xml_nodes
         FROM emp e join dept d on e.deptno = d.deptno --< STOP YOUR NODES QUERY HERE
-    ), 
+    ),
     links AS ( --> START YOUR LINKS QUERY HERE
-      SELECT XMLELEMENT( "links", xmlattributes( 
+      SELECT XMLELEMENT( "links", xmlattributes(
              empno             AS fromid
            , NVL( mgr, empno ) AS toid
          --, 'dashed'          AS style   -- optional, can be 'solid'(default) or 'dashed'
              ) ) AS xml_links
         FROM emp --< STOP YOUR LINKS QUERY HERE
     )
-    SELECT XMLSERIALIZE( DOCUMENT( XMLELEMENT( "data", 
-            ( SELECT XMLAGG( xml_nodes ) FROM nodes ), 
+    SELECT XMLSERIALIZE( DOCUMENT( XMLELEMENT( "data",
+            ( SELECT XMLAGG( xml_nodes ) FROM nodes ),
             ( SELECT XMLAGG( xml_links ) FROM links ) ) ) INDENT ) AS single_clob_result
       FROM DUAL
-      
+
 
 ### Oracle - data model of current schema
 
@@ -305,25 +306,25 @@ With this query you can visualize the data model of the current schema. Tested o
 
 ATTENTION: I tried to speed up the dictionary queries by using the with clause and filtering each subquery for the desired tables. Also, I tried to get the correct NOT NULL informations from the dictionary, since the nullable column in user_tab_columns does not reflect table level not null constraints. If you play around with the query to find an own solution you can run in massive performance problems when you join directly the dictionary views.
 
-Many thanks to Adrian Billington for his excellent [article about working with long columns](http://www.oracle-developer.net/display.php?id=430). 
+Many thanks to Adrian Billington for his excellent [article about working with long columns](http://www.oracle-developer.net/display.php?id=430).
 
     --> Working with long columns: http://www.oracle-developer.net/display.php?id=430
     --> The following helper function is needed to read the search condition:
-    create or replace FUNCTION get_long_search_condition( p_constraint_name IN VARCHAR2 ) 
-       RETURN VARCHAR2 
-    AS 
-       v_return LONG; 
-       CURSOR c_search_condition 
-       IS 
-            SELECT search_condition 
-              FROM user_constraints 
-             WHERE constraint_name = p_constraint_name; 
-    BEGIN 
-       OPEN c_search_condition; 
-       FETCH c_search_condition     INTO v_return; 
-       CLOSE c_search_condition; 
-       RETURN SUBSTR( v_return, 1, 4000 ); 
-    END; 
+    create or replace FUNCTION get_long_search_condition( p_constraint_name IN VARCHAR2 )
+       RETURN VARCHAR2
+    AS
+       v_return LONG;
+       CURSOR c_search_condition
+       IS
+            SELECT search_condition
+              FROM user_constraints
+             WHERE constraint_name = p_constraint_name;
+    BEGIN
+       OPEN c_search_condition;
+       FETCH c_search_condition     INTO v_return;
+       CLOSE c_search_condition;
+       RETURN SUBSTR( v_return, 1, 4000 );
+    END;
 
     WITH --> filter your tables here, all other queries use tabs as filter for performance reasons
         tabs
@@ -449,7 +450,7 @@ This method starts the graph. You can configure your graph with all the availabl
 #### render()
 
 The render method does the same as the [start](#start) method - the only difference is, that the render method does not try to load data, if you use the APEX plugin. You can use this method after changing options which need a render cycle to take the changes into effect:  
-    
+
     example.minNodeRadius(4).maxNodeRadius(20).render();
 
 
@@ -479,12 +480,20 @@ This method does the same as the [zoom](#zoom) method - the difference is, that 
     example.zoomSmooth(node.x, node.y, node.radius * 6, 3000); // duration of 3000ms
 
 
+#### transform()
+
+Behaves like a normal getter/setter (the zoom and zoomSmooth methods implements only setters) and can be used in the
+conf object to initialize the graph with different translate/scale factors than [0,0]/1 - works only, if the zoomMode
+is set to true - the current transform value(an object) is rendered in the customization wizard conf object text area
+like all other options when the current value is different then the default value {"translate":[0,0],"scale":1}.
+
+
 #### moveFixedNodes(x,y)
 
 Command method (has no get or set function). Moves all fixed nodes in the provided direction:
- 
+
     example.moveFixedNodes(10,-5).resume();
-     
+
 adds 10 to x position and -5 to y position on all fixed nodes. ATTENTION: If alignFixedNodesToGrid is set to true this can have unexpected behavior - you must then provide values greater then gridSize halved to see any changes on your graph, otherwise the positions are falling back to the nearest (current) grid position.
 
 
@@ -493,7 +502,7 @@ adds 10 to x position and -5 to y position on all fixed nodes. ATTENTION: If ali
 Command method (has no get or set function and expects no parameter): Release all fixed (pinned) nodes:
 
     example.releaseFixedNodes().resume();
-    
+
 
 #### positions()
 
@@ -503,7 +512,7 @@ Numeric. Gets or sets the current positions of all nodes. This lets you save and
     var pos = example.positions();
     // set positions
     example.positions(pos.map(function(p){ p.x += 10; return p; })).resume();
-    
+
     // all in one ;-)
     example.positions( example.positions().map(function(p){ p.x += 10; return p; }) ).resume();
 
@@ -511,7 +520,7 @@ Numeric. Gets or sets the current positions of all nodes. This lets you save and
 #### sampleData()
 
 Gets or sets the sample data. This makes only sense before the first start, because only on the first start without data available the sample data is used. After the first start you can provide new data with the start method. Example:
-    
+
     //first start
     example.sampleData('<node>...').start();
 
@@ -522,18 +531,18 @@ Gets or sets the sample data. This makes only sense before the first start, beca
 #### data()
 
 Returns the current graph data as JSON object. This method expects no parameter and terminates the method chain. Example:
-    
+
     //JSON object
     example.data();
 
     //stringified JSON object
     JSON.stringify(example.data());
 
-    
+
 #### nodeDataById()
 
 String. Returns the data from a specific node as JSON object. This method expects a node ID as parameter and terminates the method chain. Example:
-    
+
     //get the data from the node with the ID 8888
     example.nodeDataById('8888');
 
@@ -548,7 +557,7 @@ Command method, boolean, shows or hides the loading indicator:
     // Show:
     example.showLoadingIndicator(true);
 
-    // Hide: 
+    // Hide:
     example.showLoadingIndicator(false);
 
 
@@ -565,19 +574,19 @@ Get and set the whole configuration object with one call. Ouput includes all opt
 
 
 #### optionsCustomizationWizard()
- 
+
 Get and set the whole configuration object with one call. Output includes only the options, who are accessible via the customization wizard.
 
 
 #### customize()
 
 Boolean. Gets or sets the customize status. If enabled, the customizing wizard is opened, otherwise closed.
-    
-    var example = net_gobrechts_d3_force();
+
+    var example = netGobrechtsD3Force();
     example.customize(true).start();
 
 
-#### debug() 
+#### debug()
 
 Boolean. Gets or sets the debug mode. When debug is enabled, there is a link rendered in the SVG to start the customize wizard and debug messages are written to the console.
 
@@ -596,7 +605,7 @@ Shows the current plugin version. This method expects no parameter and terminate
 
 
 #### minNodeRadius()
- 
+
 Numeric. The minimum node radius. Each node radius is calculated by its SIZEVALUE attribute in a range between the minimum and the maximum node radius.
 
 
@@ -639,9 +648,9 @@ String. Can be "none", "click", "dblclick" or "contextmenu". Works only for node
 
 #### nodeLinkTarget()
 
-String. This text is used as the link target, when a node has a LINK attribute. 
+String. This text is used as the link target, when a node has a LINK attribute.
 
-There are three special keywords: "none", "nodeID" and "domContainerID". If you use "none", the link is opened in the same window/tab where your graph is currently shown. If you use "nodeID", the ID of the currently clicked node is used as the target attribute, this means - you get one window/tab for each node in your graph - when you click a second time on the same node, the window/tab is reused. The same with the keyword "domContainerID" - you get one window/tab for each graph on your page - when you click a second time on the same node, the window/tab is reused. 
+There are three special keywords: "none", "nodeID" and "domContainerID". If you use "none", the link is opened in the same window/tab where your graph is currently shown. If you use "nodeID", the ID of the currently clicked node is used as the target attribute, this means - you get one window/tab for each node in your graph - when you click a second time on the same node, the window/tab is reused. The same with the keyword "domContainerID" - you get one window/tab for each graph on your page - when you click a second time on the same node, the window/tab is reused.
 
 Anything else is not interpreted - your given text is simply used as the target attribute of the link. This is also the case for the second option in the customize wizard called "_blank". If you use this, then each click on a node opens in a new window/tab. You are not restricted to use only the predefined select options. It is up to you to overwrite the value in your configuration object. As an example: If you want to have always the same window/tab for each click on a node, then simply provide a text here, that is fit your needs e.g. "myOwnWindowName".
 
@@ -653,16 +662,28 @@ Boolean. If true, labels are rendered on top of the nodes.
 
 #### labelsCircular()
 
-Boolean. If true, then the labels are rendered along a path around the nodes. 
+Boolean. If true, then the labels are rendered along a path around the nodes.
 
 You can overwrite this attribute on node level by setting a attribute called LABELCIRCULAR on the node to true or false. As an example you can see this in the online demo on the node named KING.
 
-ATTENTION: If you set the LABELCIRCULAR attribute a specific or all nodes, then the global configuration parameter labelsCircular has no effect on these nodes and is also not changeable in the customize wizard.
+ATTENTION: If you set the LABELCIRCULAR attribute on a specific or all nodes, then the global configuration parameter labelsCircular has no effect on these nodes and is also not changeable in the customize wizard.
 
 
 #### labelDistance()
 
 Numeric. The distance of a label from the nodes outer border.
+
+
+#### preventLabelOverlappingOnForceEnd()
+
+Boolean. If set to true the labels are aligned with a simulated annealing function to prevent overlapping when the graph is cooled down (correctly on the force end event and only on labels, who are not circular).
+
+
+#### labelPlacementIterations()
+
+Numeric. The number of iterations for the preventLabelOverlappingOnForceEnd function - default is 250 - as higher
+the number, as higher the quality of the result. For details refer to the description of the simulated annealing
+function of the author Evan Wang under https://github.com/tinker10/D3-Labeler.
 
 
 #### showTooltips()
@@ -676,7 +697,7 @@ Can be "node", "svgTopLeft" or "svgTopRight".
 
 
 #### alignFixedNodesToGrid()
- 
+
 Boolean. If true, fixed nodes are aligned to the nearest grid position on the drag end event. You can pin nodes, when pinMode is set to true or by delivering nodes with the attribute "fixed" set to true and a "x" and "y" attribute with the position. If you have already fixed nodes on your graph you can also set this attribute at runtime and resume the force:
 
     example.alignFixedNodesToGrid(true).resume()
@@ -737,7 +758,7 @@ Boolean. If true, the parent DOM element of the graph gets the style { padding: 
 
 #### showBorder()
 
-Boolean. If true, a class named border is added to the SVG element, if false the class will be removed. 
+Boolean. If true, a class named border is added to the SVG element, if false the class will be removed.
 
 It is up to you to change the css for this class. The default is "1px solid silver" with a border radius of 5px.
 
@@ -749,34 +770,34 @@ Boolean. If true, a legend for all COLORVALUEs in the node data is rendered in t
 
 #### showLoadingIndicatorOnAjaxCall()
 
-Boolean. If true, a loading indicator is shown when used as a APEX plugin during the AJAX calls. If you want to show 
+Boolean. If true, a loading indicator is shown when used as a APEX plugin during the AJAX calls. If you want to show
 the loading indicator in a standalone implementation you can show and hide the loading indicator directly with the API
 method [showLoadingIndicator] (#showloadingindicator):
-                    
+
     // Show:
     example.showLoadingIndicator(true);
 
-    // Hide: 
+    // Hide:
     example.showLoadingIndicator(false);
 
 
 #### lassoMode()
 
-Boolean. If true, you can select nodes with a lasso. 
+Boolean. If true, you can select nodes with a lasso.
 
 See also [onLassoStartFunction](#onlassostartfunction) and [onLassoEndFunction](#onlassoendfunction)
 
 
 #### zoomMode()
 
-Boolean. If true, you can zoom and pan the graph. 
+Boolean. If true, you can zoom and pan the graph.
 
 ATTENTION: When zoomMode is set to true then the lassoMode is only working with the pressed alt or shift key .
 
 KNOWN BUG: In iOS it is after the first zoom event no more possible, to drag a node - instead the whole graph is
-moved - this is, because iOS Safari provide a wrong event.target.tagName. Also a problem: your are not able to press 
-the alt or shift key - if you want to use lasso and zoom together on a touch device, you have to provide a workaround. 
-One possible way is to provide a button, which turns zoom mode on and off with the API zoomMode method - then the user 
+moved - this is, because iOS Safari provide a wrong event.target.tagName. Also a problem: your are not able to press
+the alt or shift key - if you want to use lasso and zoom together on a touch device, you have to provide a workaround.
+One possible way is to provide a button, which turns zoom mode on and off with the API zoomMode method - then the user
 has the choice between these two modes - not comfortable, but working.
 
 
@@ -846,7 +867,7 @@ In the first two parameters you get the event and the d3 node data, inside your 
           console.log("Node mouse enter - this:", this);
         }
     );
-     
+
 
 If used as APEX plugin you can also create an APEX dynamic action on the component event "Node Mouse Enter [D3 - Force Layout]" on your graph region. If you do so, you can access the event and data by executing JavaScript code in this way:
 
@@ -858,7 +879,7 @@ Please refer also to the APEX dynamic action documentation and keep in mind, tha
 
 #### onNodeMouseleaveFunction()
 
-Function. Gets or sets the function for the node mouseleave event. 
+Function. Gets or sets the function for the node mouseleave event.
 
 In the first two parameters you get the event and the d3 node data, inside your function you have access to the DOM node with the this keyword.
 
