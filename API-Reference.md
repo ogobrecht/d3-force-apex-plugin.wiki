@@ -179,9 +179,7 @@ The following data (XML notation) is included in the source code. You can delive
 ### XML Notation Example
 
     <data>
-        <nodes ID="7839" LABEL="KING is THE KING, you know?" COLORVALUE="10" COLORLABEL="Accounting" SIZEVALUE="5000"
-            LABELCIRCULAR="true" LINK="http://apex.oracle.com/"
-            INFOSTRING="This visualization is based on the well known emp table." />
+        <nodes ID="7839" LABEL="KING is THE KING, you know?" COLORVALUE="10" COLORLABEL="Accounting" SIZEVALUE="5000" LABELCIRCULAR="true" LINK="http://apex.oracle.com/" INFOSTRING="This visualization is based on the well known emp table." />
         <nodes ID="7698" LABEL="BLAKE" COLORVALUE="30" COLORLABEL="Sales" SIZEVALUE="2850" />
         <nodes ID="7782" LABEL="CLARK" COLORVALUE="10" COLORLABEL="Accounting" SIZEVALUE="2450" />
         <nodes ID="7566" LABEL="JONES" COLORVALUE="20" COLORLABEL="Research" SIZEVALUE="2975" />
@@ -195,17 +193,11 @@ The following data (XML notation) is included in the source code. You can delive
         <nodes ID="7876" LABEL="ADAMS" COLORVALUE="20" COLORLABEL="Research" SIZEVALUE="1100" />
         <nodes ID="7900" LABEL="JAMES" COLORVALUE="30" COLORLABEL="Sales" SIZEVALUE="950" />
         <nodes ID="7934" LABEL="MILLER" COLORVALUE="10" COLORLABEL="Accounting" SIZEVALUE="1300" />
-        <nodes ID="8888" LABEL="Who am I?" COLORVALUE="green" COLORLABEL="unspecified" SIZEVALUE="2000"
-            LINK="https://github.com/ogobrecht/d3-force-apex-plugin/wiki/API-Reference#nodelinktarget"
-            INFOSTRING="This is a good question. Think about it." />
-        <nodes ID="9999" LABEL="Where I am?" COLORVALUE="#f00" COLORLABEL="unspecified" SIZEVALUE="1000"
-            LINK="https://github.com/ogobrecht/d3-force-apex-plugin/wiki/API-Reference#nodelinktarget"
-            INFOSTRING="This is a good question. What do you think?" />
-        <links FROMID="7839" TOID="7839" STYLE="dotted" COLOR="blue"
-            INFOSTRING="This is a self link (same source and target node) rendered along a path with the STYLE attribute set to dotted and COLOR attribute set to blue." />
+        <nodes ID="8888" LABEL="Who am I?" COLORVALUE="green" COLORLABEL="unspecified" SIZEVALUE="2000" LINK="https://github.com/ogobrecht/d3-force-apex-plugin/wiki/API-Reference#nodelinktarget" INFOSTRING="This is a good question. Think about it." />
+        <nodes ID="9999" LABEL="Where I am?" COLORVALUE="#f00" COLORLABEL="unspecified" SIZEVALUE="1000" LINK="https://github.com/ogobrecht/d3-force-apex-plugin/wiki/API-Reference#nodelinktarget" INFOSTRING="This is a good question. What do you think?" />
+        <links FROMID="7839" TOID="7839" STYLE="dotted" COLOR="blue" INFOSTRING="This is a self link (same source and target node) rendered along a path with the STYLE attribute set to dotted and COLOR attribute set to blue." />
         <links FROMID="7698" TOID="7839" STYLE="dashed" />
-        <links FROMID="7782" TOID="7839" STYLE="dashed" COLOR="red"
-            INFOSTRING="This is a link with the STYLE attribute set to dashed and COLOR attribute set to red."/>
+        <links FROMID="7782" TOID="7839" STYLE="dashed" COLOR="red" INFOSTRING="This is a link with the STYLE attribute set to dashed and COLOR attribute set to red."/>
         <links FROMID="7566" TOID="7839" STYLE="dashed" />
         <links FROMID="7788" TOID="7566" STYLE="solid" />
         <links FROMID="7902" TOID="7566" STYLE="solid" />
@@ -224,9 +216,7 @@ The following data (XML notation) is included in the source code. You can delive
 
     {"data":
         {"nodes":[
-            {"ID":"7839","LABEL":"KING is THE KING, you know?","COLORVALUE":"10","COLORLABEL":"Accounting","SIZEVALUE":"5000",
-                "LABELCIRCULAR":true,"LINK":"http://apex.oracle.com/",
-                "INFOSTRING":"This visualization is based on the well known emp table."},
+            {"ID":"7839","LABEL":"KING is THE KING, you know?","COLORVALUE":"10","COLORLABEL":"Accounting","SIZEVALUE":"5000","LABELCIRCULAR":true,"LINK":"http://apex.oracle.com/","INFOSTRING":"This visualization is based on the well known emp table."},
             {"ID":"7698","LABEL":"BLAKE","COLORVALUE":"30","COLORLABEL":"Sales","SIZEVALUE":2850},
             {"ID":"7782","LABEL":"CLARK","COLORVALUE":"10","COLORLABEL":"Accounting","SIZEVALUE":2450},
             {"ID":"7566","LABEL":"JONES","COLORVALUE":"20","COLORLABEL":"Research","SIZEVALUE":2975},
@@ -240,19 +230,13 @@ The following data (XML notation) is included in the source code. You can delive
             {"ID":"7876","LABEL":"ADAMS","COLORVALUE":"20","COLORLABEL":"Research","SIZEVALUE":1100},
             {"ID":"7900","LABEL":"JAMES","COLORVALUE":"30","COLORLABEL":"Sales","SIZEVALUE":950},
             {"ID":"7934","LABEL":"MILLER","COLORVALUE":"10","COLORLABEL":"Accounting","SIZEVALUE":1300},
-            {"ID":"8888","LABEL":"Who am I?","COLORVALUE":"green","COLORLABEL":"unspecified","SIZEVALUE":2000,
-                "LINK":"https://github.com/ogobrecht/d3-force-apex-plugin/wiki/API-Reference#nodelinktarget",
-                "INFOSTRING":"This is a good question. Think about it."},
-            {"ID":"9999","LABEL":"Where I am?","COLORVALUE":"#f00","COLORLABEL":"unspecified","SIZEVALUE":1000,
-                "LINK":"https://github.com/ogobrecht/d3-force-apex-plugin/wiki/API-Reference#nodelinktarget",
-                "INFOSTRING":"This is a good question. What do you think?"}
+            {"ID":"8888","LABEL":"Who am I?","COLORVALUE":"green","COLORLABEL":"unspecified","SIZEVALUE":2000,"LINK":"https://github.com/ogobrecht/d3-force-apex-plugin/wiki/API-Reference#nodelinktarget","INFOSTRING":"This is a good question. Think about it."},
+            {"ID":"9999","LABEL":"Where I am?","COLORVALUE":"#f00","COLORLABEL":"unspecified","SIZEVALUE":1000,"LINK":"https://github.com/ogobrecht/d3-force-apex-plugin/wiki/API-Reference#nodelinktarget","INFOSTRING":"This is a good question. What do you think?"}
             ],
         "links":[
-            {"FROMID":"7839","TOID":"7839","STYLE":"dotted","COLOR":"blue",
-             "INFOSTRING":"This is a self link (same source and target node) rendered along a path with the STYLE attribute set to dotted and COLOR attribute set to blue."},
+            {"FROMID":"7839","TOID":"7839","STYLE":"dotted","COLOR":"blue","INFOSTRING":"This is a self link (same source and target node) rendered along a path with the STYLE attribute set to dotted and COLOR attribute set to blue."},
             {"FROMID":"7698","TOID":"7839","STYLE":"dashed"},
-            {"FROMID":"7782","TOID":"7839","STYLE":"dashed","COLOR":"red",
-             "INFOSTRING":"This is a link with the STYLE attribute set to dashed and COLOR attribute set to red."},
+            {"FROMID":"7782","TOID":"7839","STYLE":"dashed","COLOR":"red","INFOSTRING":"This is a link with the STYLE attribute set to dashed and COLOR attribute set to red."},
             {"FROMID":"7566","TOID":"7839","STYLE":"dashed"},
             {"FROMID":"7788","TOID":"7566","STYLE":"solid"},
             {"FROMID":"7902","TOID":"7566","STYLE":"solid"},
