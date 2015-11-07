@@ -13,7 +13,7 @@
         * [zoom](#zoom)
         * [zoomSmooth](#zoomsmooth)
         * [transform](#transform)
-        * [moveFixedNodes](#movefixednodes)
+        * [moveFixedNodes](#movefixednodesxy)
         * [releaseFixedNodes](#releasefixednodes)
         * [positions](#positions)
         * [sampleData](#sampledata)
@@ -162,9 +162,13 @@ Fixed, x and y are native D3 attributes - they must be lowercase
 
 Link attributes are case sensitive:
 
-- FROMID:  mandatory, string, id of node, where a link starts (links are able to showing directions, see also [showLinkDirection](#showlinkdirection))
+- FROMID:  mandatory, string, id of node, where a link starts (links are able to showing directions, see also
+  [showLinkDirection](#showlinkdirection))
 - TOID: mandatory, string, id of node, where a link ends
-- STYLE: optional, string, 'solid' (default) or 'dashed'
+- STYLE: optional, string, can be `solid` (default), `dotted` or `dashed`
+- COLOR: optional, string, must be a HTML color code like `green` or `#00ff00`
+- INFOSTRING: optional, string, this string is shown as a tooltip - see also [showTooltips](#showtooltips)
+  and [tooltipPosition](#tooltipposition)       
 
 
 ## Included Sample Data
@@ -197,10 +201,12 @@ The following data (XML notation) is included in the source code. You can delive
         <nodes ID="9999" LABEL="Where I am?" COLORVALUE="#f00" COLORLABEL="unspecified" SIZEVALUE="1000"
             LINK="https://github.com/ogobrecht/d3-force-apex-plugin/wiki/API-Reference#nodelinktarget"
             INFOSTRING="This is a good question. What do you think?" />
-        <links FROMID="7839" TOID="7839" STYLE="dashed" />
-        <links FROMID="7698" TOID="7839" STYLE="solid" />
-        <links FROMID="7782" TOID="7839" STYLE="solid" />
-        <links FROMID="7566" TOID="7839" STYLE="solid" />
+        <links FROMID="7839" TOID="7839" STYLE="dotted" COLOR="blue"
+            INFOSTRING="This is a self link (same source and target node) rendered along a path with the STYLE attribute set to dotted and COLOR attribute set to blue." />
+        <links FROMID="7698" TOID="7839" STYLE="dashed" />
+        <links FROMID="7782" TOID="7839" STYLE="dashed" COLOR="red"
+            INFOSTRING="This is a link with the STYLE attribute set to dashed and COLOR attribute set to red."/>
+        <links FROMID="7566" TOID="7839" STYLE="dashed" />
         <links FROMID="7788" TOID="7566" STYLE="solid" />
         <links FROMID="7902" TOID="7566" STYLE="solid" />
         <links FROMID="7369" TOID="7902" STYLE="solid" />
@@ -242,10 +248,12 @@ The following data (XML notation) is included in the source code. You can delive
                 "INFOSTRING":"This is a good question. What do you think?"}
             ],
         "links":[
-            {"FROMID":"7839","TOID":"7839","STYLE":"dashed"},
-            {"FROMID":"7698","TOID":"7839","STYLE":"solid"},
-            {"FROMID":"7782","TOID":"7839","STYLE":"solid"},
-            {"FROMID":"7566","TOID":"7839","STYLE":"solid"},
+            {"FROMID":"7839","TOID":"7839","STYLE":"dotted","COLOR":"blue",
+             "INFOSTRING":"This is a self link (same source and target node) rendered along a path with the STYLE attribute set to dotted and COLOR attribute set to blue."},
+            {"FROMID":"7698","TOID":"7839","STYLE":"dashed"},
+            {"FROMID":"7782","TOID":"7839","STYLE":"dashed","COLOR":"red",
+             "INFOSTRING":"This is a link with the STYLE attribute set to dashed and COLOR attribute set to red."},
+            {"FROMID":"7566","TOID":"7839","STYLE":"dashed"},
             {"FROMID":"7788","TOID":"7566","STYLE":"solid"},
             {"FROMID":"7902","TOID":"7566","STYLE":"solid"},
             {"FROMID":"7369","TOID":"7902","STYLE":"solid"},
@@ -266,7 +274,7 @@ The following data (XML notation) is included in the source code. You can delive
 
 ### Oracle - table emp
 
-    This query is the base for the shipped sample data:
+This query is the base for the shipped sample data:
 
     WITH
     nodes AS ( --> START YOUR NODES QUERY HERE
@@ -275,9 +283,9 @@ The following data (XML notation) is included in the source code. You can delive
            , ename        AS label
            , sal          AS sizevalue
            , d.deptno     AS colorvalue
-         --, d.dname      AS colorlabel    -- optional
+         --, d.dname      AS colorlabel    -- optional, used for the graph legend
          --, 'http://...' AS link          -- optional
-         --, 'some text'  AS infostring    -- optional
+         --, 'some text'  AS infostring    -- optional, rendered as tooltip
          --, 'false'      AS labelcircular -- optional, overwrites the global labelsCircular
          --, 'http://...' AS image         -- optional, background image for a node instead of a fill color
          --, 'true'       AS "fixed"       -- optional | fixed, x and y are native D3 attributes
@@ -288,9 +296,11 @@ The following data (XML notation) is included in the source code. You can delive
     ),
     links AS ( --> START YOUR LINKS QUERY HERE
       SELECT XMLELEMENT( "links", xmlattributes(
-             empno             AS fromid
-           , NVL( mgr, empno ) AS toid
-         --, 'dashed'          AS style   -- optional, can be 'solid'(default) or 'dashed'
+             empno          AS fromid
+           , NVL(mgr,empno) AS toid
+         --, 'dashed'       AS style       -- optional, can be solid (default), dotted or dashed
+         --, 'red'          AS color       -- optional, must be a HTML color code like green or #00ff00
+         --, 'some text'    AS infostring  -- optional, rendered as tooltip
              ) ) AS xml_links
         FROM emp --< STOP YOUR LINKS QUERY HERE
     )
@@ -310,7 +320,7 @@ Many thanks to Adrian Billington for his excellent [article about working with l
 
     --> Working with long columns: http://www.oracle-developer.net/display.php?id=430
     --> The following helper function is needed to read the search condition:
-    create or replace FUNCTION get_long_search_condition( p_constraint_name IN VARCHAR2 )
+    CREATE OR REPLACE FUNCTION get_long_search_condition( p_constraint_name IN VARCHAR2 )
        RETURN VARCHAR2
     AS
        v_return LONG;
@@ -321,7 +331,7 @@ Many thanks to Adrian Billington for his excellent [article about working with l
              WHERE constraint_name = p_constraint_name;
     BEGIN
        OPEN c_search_condition;
-       FETCH c_search_condition     INTO v_return;
+       FETCH c_search_condition INTO v_return;
        CLOSE c_search_condition;
        RETURN SUBSTR( v_return, 1, 4000 );
     END;
@@ -486,6 +496,10 @@ Behaves like a normal getter/setter (the zoom and zoomSmooth methods implements 
 conf object to initialize the graph with different translate/scale factors than [0,0]/1 - works only, if the zoomMode
 is set to true - the current transform value(an object) is rendered in the customization wizard conf object text area
 like all other options when the current value is different then the default value {"translate":[0,0],"scale":1}.
+
+    example.transform({"translate":[100,100],"scale":0.5});
+
+    var currentTransform = example.transform();
 
 
 #### moveFixedNodes(x,y)
