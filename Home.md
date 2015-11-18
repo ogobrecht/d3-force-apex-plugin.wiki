@@ -1,3 +1,2 @@
-#### Page Index:
-
-* [[API Reference|API-Reference]]
+The API reference and documentation moved for better maintenance with release 2.0.1 to 
+[https://gobrechts.net/wiki/projects/d3-force-apex-plugin] (https://gobrechts.net/wiki/projects/d3-force-apex-plugin)
